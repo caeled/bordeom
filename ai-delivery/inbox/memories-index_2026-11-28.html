@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memories</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#171310; color:#f3e9d8; font-family: Georgia, 'Times New Roman', serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 18px 48px; }
+  .banner { width:100%; border-radius:14px; display:block; box-shadow: 0 10px 40px rgba(0,0,0,.55); }
+  .caption { text-align:center; color:#b9a888; font-size:.85rem; margin:8px 0 4px; font-style: italic; }
+  h1 { text-align:center; font-size:2.6rem; margin:14px 0 2px; color:#ffd98a; }
+  .sub { text-align:center; color:#c9b895; margin:0 0 28px; font-size:1.05rem; }
+  .cards { display:grid; grid-template-columns:1fr; gap:18px; }
+  @media (min-width:760px){ .cards { grid-template-columns:1fr 1fr 1fr; } }
+  a.card { display:block; text-decoration:none; color:#f3e9d8; background:linear-gradient(160deg,#2a2019,#1d1712);
+           border:2px solid #6b543a; border-radius:16px; padding:26px 20px; min-height:170px;
+           transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  a.card:hover, a.card:focus { transform: translateY(-4px); border-color:#ffd98a; box-shadow:0 12px 30px rgba(0,0,0,.5); }
+  .card .t { font-size:1.5rem; color:#ffd98a; margin:0 0 10px; }
+  .card .d { font-size:1rem; line-height:1.45; color:#e6d9c3; margin:0; }
+  .card .go { display:inline-block; margin-top:16px; font-size:.9rem; color:#171310; background:#ffd98a;
+              padding:7px 14px; border-radius:999px; font-family: Verdana, sans-serif; font-weight:bold; }
+  .foot { text-align:center; color:#8d7c62; font-size:.85rem; margin-top:34px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .grid a { display:block; border-radius:10px; overflow:hidden; border:2px solid #3a2d20; }
+  .grid a:hover, .grid a:focus { border-color:#ffd98a; }
+  .grid img { width:100%; height:120px; object-fit:cover; display:block; }
+  .back { display:inline-block; color:#ffd98a; text-decoration:none; font-family:Verdana,sans-serif; font-size:.95rem; margin:6px 0 14px; }
+  .back:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="banner" src="memories-hawaii-banner.jpg" alt="Waikiki Beach at sunset, Diamond Head in the distance">
+  <p class="caption">Image Created with Muse.</p>
+  <h1>Memories</h1>
+  <p class="sub">The good shelf.</p>
+  <div class="cards">
+    <a class="card" href="Hawaii/index.html">
+      <p class="t">Hawaii</p>
+      <p class="d">Waikiki, December 2009. Fifty photos from the &ldquo;just friends&rdquo; trip &mdash; her leadership conference, his exploring, the evenings together.</p>
+      <span class="go">Open the pictures</span>
+    </a>
+    <a class="card" href="../../familytv/videos/Wedding.mp4">
+      <p class="t">Our Wedding</p>
+      <p class="d">The wedding reel, straight off the family TV shelf.</p>
+      <span class="go">Watch the reel</span>
+    </a>
+    <a class="card" href="ice-cave-research-proposal.pdf">
+      <p class="t">The Ice Cave Proposal</p>
+      <p class="d">A Proposal for the Close-Up Exploration of a Representational Model of Subglacial Aperture Formations in Icelandic Ice Caves. The full document (PDF). Status: awaiting a straight face.</p>
+      <span class="go">Read the proposal</span>
+    </a>
+  </div>
+  <p class="foot">PowellServer &middot; Memories</p>
+</div>
+</body>
+</html>
