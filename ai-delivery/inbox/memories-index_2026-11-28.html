@@ -35,8 +35,10 @@
   .rform button:hover, .rform button:focus { background:#ffe4a8; }
 
   .reserve { margin-top:30px; text-align:center; }
-  .reserve figure { display:inline-block; margin:0; background:#1d1712; border:2px solid #6b543a; border-radius:16px; padding:14px 14px 10px; }
+  .reserve .pair { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; align-items:flex-start; }
+  .reserve figure { margin:0; background:#1d1712; border:2px solid #6b543a; border-radius:16px; padding:14px 14px 10px; }
   .reserve img { width:100%; max-width:400px; border-radius:10px; display:block; }
+  .reserve img.wide { max-width:520px; }
   .reserve figcaption { color:#c9b895; font-size:.95rem; padding-top:10px; }
   .reserve .t { font-size:1.25rem; color:#ffd98a; margin:0 0 12px; }
   .foot { text-align:center; color:#8d7c62; font-size:.85rem; margin-top:34px; }
@@ -80,6 +82,7 @@
             <option value="Runaway Bay, Jamaica">Jamaica &mdash; Runaway Bay</option>
             <option value="Runaway Bay, Jamaica" data-nflt="ht_id%3D204">Jamaica &mdash; Runaway Bay Resort</option>
             <option value="Holiday Inn Express Defiance, Ohio">Defiance &mdash; Holiday Inn Express (budget option)</option>
+            <option value="Headland Hotel, Newquay, Cornwall">Premium &mdash; The Headland Hotel, Newquay</option>
           </select>
         </div>
         <div>
@@ -105,10 +108,16 @@
 
   <div class="reserve">
     <p class="t">Held in Reserve</p>
+    <div class="pair">
     <figure>
       <img src="flynn-couch.jpg" alt="Steven on the couch holding baby Flynn">
       <figcaption>Flynn, first tour of duty. Deploying him would not be playing fair.</figcaption>
     </figure>
+    <figure>
+      <img class="wide" src="headland-hotel.jpg" alt="The Headland Hotel, Newquay, Cornwall">
+      <figcaption>The Headland, Newquay &mdash; a Fram trip to the UK. Nooks and crannies all over the place, with books and places to sit, and the beach a walk away. A reminder of how far this traveled.</figcaption>
+    </figure>
+    </div>
   </div>
   <p class="foot">PowellServer &middot; Memories</p>
 </div>
