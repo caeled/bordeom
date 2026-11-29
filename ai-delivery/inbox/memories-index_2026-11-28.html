@@ -22,13 +22,18 @@
   .card .d { font-size:1rem; line-height:1.45; color:#e6d9c3; margin:0; }
   .card .go { display:inline-block; margin-top:16px; font-size:.9rem; color:#171310; background:#ffd98a;
               padding:7px 14px; border-radius:999px; font-family: Verdana, sans-serif; font-weight:bold; }
+  .research { grid-column: 1 / -1; background:linear-gradient(160deg,#2a2019,#1d1712);
+              border:2px solid #6b543a; border-radius:16px; padding:26px 20px; }
+  .research .t { font-size:1.5rem; color:#ffd98a; margin:0 0 6px; }
+  .research .d { font-size:1rem; line-height:1.45; color:#e6d9c3; margin:0 0 18px; }
+  .rform { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
+  .rform label { display:block; font-family:Verdana,sans-serif; font-size:.8rem; color:#c9b895; margin-bottom:6px; }
+  .rform select, .rform input[type="date"] { font-size:1rem; padding:10px 12px; border-radius:10px;
+              border:2px solid #6b543a; background:#171310; color:#f3e9d8; }
+  .rform button { font-size:1rem; font-family:Verdana,sans-serif; font-weight:bold; color:#171310; background:#ffd98a;
+              border:none; border-radius:999px; padding:11px 22px; cursor:pointer; }
+  .rform button:hover, .rform button:focus { background:#ffe4a8; }
   .foot { text-align:center; color:#8d7c62; font-size:.85rem; margin-top:34px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
-  .grid a { display:block; border-radius:10px; overflow:hidden; border:2px solid #3a2d20; }
-  .grid a:hover, .grid a:focus { border-color:#ffd98a; }
-  .grid img { width:100%; height:120px; object-fit:cover; display:block; }
-  .back { display:inline-block; color:#ffd98a; text-decoration:none; font-family:Verdana,sans-serif; font-size:.95rem; margin:6px 0 14px; }
-  .back:hover { text-decoration:underline; }
 </style>
 </head>
 <body>
@@ -53,8 +58,64 @@
       <p class="d">A Proposal for the Close-Up Exploration of a Representational Model of Subglacial Aperture Formations in Icelandic Ice Caves. The full document (PDF). Status: awaiting a straight face.</p>
       <span class="go">Read the proposal</span>
     </a>
+    <div class="card research">
+      <p class="t">Explore Research Options</p>
+      <p class="d">Field research requires a field. Pick a destination and a date, and the search runs live &mdash; results pop up in their own window.</p>
+      <form class="rform" id="researchForm">
+        <div>
+          <label for="dest">Destination</label>
+          <select id="dest">
+            <option value="Waikiki, Honolulu, Hawaii">Hawaii &mdash; Waikiki</option>
+            <option value="Runaway Bay, Jamaica">Jamaica &mdash; Runaway Bay</option>
+            <option value="Holiday Inn Express Defiance, Ohio">Defiance &mdash; Holiday Inn Express (budget option)</option>
+          </select>
+        </div>
+        <div>
+          <label for="checkin">Check-in date</label>
+          <input type="date" id="checkin">
+        </div>
+        <div>
+          <label for="nights">Nights</label>
+          <select id="nights">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="7">7</option>
+            <option value="10">10</option>
+            <option value="14">14</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit">Search</button>
+        </div>
+      </form>
+    </div>
   </div>
   <p class="foot">PowellServer &middot; Memories</p>
 </div>
+<script>
+  (function () {
+    var ci = document.getElementById('checkin');
+    var today = new Date();
+    var def = new Date(today.getTime() + 42 * 86400000);
+    function iso(d) {
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return d.getFullYear() + '-' + m + '-' + day;
+    }
+    ci.min = iso(today);
+    ci.value = iso(def);
+    document.getElementById('researchForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var dest = document.getElementById('dest').value;
+      var start = ci.value ? new Date(ci.value + 'T12:00:00') : def;
+      var nights = parseInt(document.getElementById('nights').value, 10) || 5;
+      var end = new Date(start.getTime() + nights * 86400000);
+      var url = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(dest)
+        + '&checkin=' + iso(start) + '&checkout=' + iso(end)
+        + '&group_adults=2&no_rooms=1';
+      window.open(url, 'researchResults', 'width=1150,height=850,noopener');
+    });
+  })();
+</script>
 </body>
 </html>
