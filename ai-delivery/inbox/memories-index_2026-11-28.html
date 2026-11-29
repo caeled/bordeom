@@ -48,6 +48,11 @@
       <p class="d">Waikiki, December 2009. Fifty photos from the &ldquo;just friends&rdquo; trip &mdash; her leadership conference, his exploring, the evenings together.</p>
       <span class="go">Open the pictures</span>
     </a>
+    <a class="card" href="Jamaica/index.html">
+      <p class="t">Jamaica</p>
+      <p class="d">The next expedition, scouted in advance. Runaway Bay, Kingston, the shore itself &mdash; and one very particular resort.</p>
+      <span class="go">Scout it out</span>
+    </a>
     <a class="card" href="../../familytv/videos/Wedding.mp4">
       <p class="t">Our Wedding</p>
       <p class="d">The wedding reel, straight off the family TV shelf.</p>
@@ -67,6 +72,7 @@
           <select id="dest">
             <option value="Waikiki, Honolulu, Hawaii">Hawaii &mdash; Waikiki</option>
             <option value="Runaway Bay, Jamaica">Jamaica &mdash; Runaway Bay</option>
+            <option value="Runaway Bay, Jamaica" data-nflt="ht_id%3D204">Jamaica &mdash; Runaway Bay Resort</option>
             <option value="Holiday Inn Express Defiance, Ohio">Defiance &mdash; Holiday Inn Express (budget option)</option>
           </select>
         </div>
@@ -110,9 +116,11 @@
       var start = ci.value ? new Date(ci.value + 'T12:00:00') : def;
       var nights = parseInt(document.getElementById('nights').value, 10) || 5;
       var end = new Date(start.getTime() + nights * 86400000);
+      var sel = document.getElementById('dest');
+      var nflt = sel.options[sel.selectedIndex].getAttribute('data-nflt');
       var url = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(dest)
         + '&checkin=' + iso(start) + '&checkout=' + iso(end)
-        + '&group_adults=2&no_rooms=1';
+        + '&group_adults=2&no_rooms=1' + (nflt ? '&nflt=' + nflt : '');
       window.open(url, 'researchResults', 'width=1150,height=850,noopener');
     });
   })();
