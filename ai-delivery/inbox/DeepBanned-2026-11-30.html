@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Most Banned Books — Updated Nov 30, 2026 with Recent Books, Articles &amp; Journals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6580 100%);
+            color: #fff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #8e44ad 0%, #6c3483 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .search-box {
+            margin: 25px auto;
+            max-width: 700px;
+            position: relative;
+        }
+        
+        #search {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-size: 1.1rem;
+            color: #fff;
+            backdrop-filter: blur(10px);
+        }
+        
+        #search:focus {
+            outline: none;
+            border-color: #8e44ad;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .category-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            font-weight: 500;
+            color: #fff;
+            backdrop-filter: blur(5px);
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: #8e44ad;
+            border-color: #8e44ad;
+            transform: translateY(-2px);
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .book-card {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+            background: rgba(40, 40, 40, 0.8);
+        }
+        
+        .book-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #8e44ad;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(142, 68, 173, 0.5);
+        }
+        
+        .book-image {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .book-image i {
+            font-size: 4rem;
+            color: #8e44ad;
+            opacity: 0.7;
+        }
+        
+        .book-info {
+            padding: 20px;
+        }
+        
+        .book-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        
+        .book-info p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        .book-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .book-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #8e44ad;
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .book-link:hover {
+            background: #fff;
+            color: #8e44ad;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.4);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .discussion {
+            background: rgba(30, 30, 30, 0.7);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .discussion h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        .discussion p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .discussion ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .discussion li {
+            margin-bottom: 10px;
+        }
+        
+        .ban-reasons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .reason-tag {
+            background: rgba(142, 68, 173, 0.3);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .related-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .topic-card {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+            background: rgba(40, 40, 40, 0.8);
+        }
+        
+        .topic-card h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .topic-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #8e44ad;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .topic-link:hover {
+            color: #fff;
+            transform: translateX(5px);
+        }
+        
+        @media (max-width: 768px) {
+            .books-grid, .related-topics {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .books-grid, .related-topics {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 25px 15px;
+            }
+            
+            .categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .book-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>100 Most Banned Books</h1>
+            <p class="subtitle">Exploring challenged and banned literature throughout history</p>
+            
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Search for books, authors, or topics...">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <div class="categories">
+                <button class="category-btn active">All</button>
+                <button class="category-btn">Classics</button>
+                <button class="category-btn">Young Adult</button>
+                <button class="category-btn">Modern</button>
+                <button class="category-btn">Non-Fiction</button>
+            </div>
+        </header>
+        
+        <div class="discussion">
+            <h2>About Banned Books</h2>
+            <p>Books are often challenged or banned due to concerns about content that some consider inappropriate, offensive, or dangerous. Common reasons include:</p>
+            
+            <div class="ban-reasons">
+                <span class="reason-tag">Sexual Content</span>
+                <span class="reason-tag">Offensive Language</span>
+                <span class="reason-tag">LGBTQ+ Themes</span>
+                <span class="reason-tag">Political Views</span>
+                <span class="reason-tag">Religious Viewpoints</span>
+                <span class="reason-tag">Violence</span>
+                <span class="reason-tag">Drug References</span>
+                <span class="reason-tag">Racial Themes</span>
+            </div>
+            
+            <p>This collection represents some of the most frequently challenged books in libraries and schools. Exploring these works helps us understand different perspectives and the importance of intellectual freedom.</p>
+        </div>
+        
+        <div class="books-grid">
+            <!-- Book 1 -->
+            <div class="book-card">
+                <div class="book-number">1</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>1984</h3>
+                    <p>George Orwell (1949)</p>
+                    <p>Banned for political themes and sexual content</p>
+                    <div class="book-links">
+                        <a href="https://www.gutenberg.org/ebooks/ebookshelf.html" class="book-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Project Gutenberg
+                        </a>
+                        <a href="https://www.amazon.com/1984-Signet-Classics-George-Orwell/dp/0451524934" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 2 -->
+            <div class="book-card">
+                <div class="book-number">2</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>To Kill a Mockingbird</h3>
+                    <p>Harper Lee (1960)</p>
+                    <p>Banned for racial themes and offensive language</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Kill-Mockingbird-Harper-Lee/dp/0061120081" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 3 -->
+            <div class="book-card">
+                <div class="book-number">3</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>The Catcher in the Rye</h3>
+                    <p>J.D. Salinger (1951)</p>
+                    <p>Banned for offensive language and sexual content</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Catcher-Rye-J-D-Salinger/dp/0316769177" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 4 -->
+            <div class="book-card">
+                <div class="book-number">4</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>The Color Purple</h3>
+                    <p>Alice Walker (1982)</p>
+                    <p>Banned for sexual content and offensive language</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Color-Purple-Alice-Walker/dp/0156028352" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 5 -->
+            <div class="book-card">
+                <div class="book-number">5</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Brave New World</h3>
+                    <p>Aldous Huxley (1932)</p>
+                    <p>Banned for sexual content and political themes</p>
+                    <div class="book-links">
+                        <a href="https://www.gutenberg.org/ebooks/bookshelf/8" class="book-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Project Gutenberg
+                        </a>
+                        <a href="https://www.amazon.com/Brave-New-World-Aldous-Huxley/dp/0060850523" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 6 -->
+            <div class="book-card">
+                <div class="book-number">6</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Animal Farm</h3>
+                    <p>George Orwell (1945)</p>
+                    <p>Banned for political themes</p>
+                    <div class="book-links">
+                        <a href="https://www.gutenberg.org/ebooks/ebookshelf.html" class="book-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Project Gutenberg
+                        </a>
+                        <a href="https://www.amazon.com/Animal-Farm-George-Orwell/dp/0451526341" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 7 -->
+            <div class="book-card">
+                <div class="book-number">7</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Lord of the Flies</h3>
+                    <p>William Golding (1954)</p>
+                    <p>Banned for violence and offensive language</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Lord-Flies-William-Golding/dp/0399501487" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 8 -->
+            <div class="book-card">
+                <div class="book-number">8</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>The Grapes of Wrath</h3>
+                    <p>John Steinbeck (1939)</p>
+                    <p>Banned for political themes and offensive language</p>
+                    <div class="book-links">
+                        <a href="https://www.gutenberg.org/ebooks/bookshelf/8" class="book-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Project Gutenberg
+                        </a>
+                        <a href="https://www.amazon.com/Grapes-Wrath-John-Steinbeck/dp/0143039431" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 9 -->
+            <div class="book-card">
+                <div class="book-number">9</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Lolita</h3>
+                    <p>Vladimir Nabokov (1955)</p>
+                    <p>Banned for sexual content</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Lolita-Vladimir-Nabokov/dp/0679723161" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 10 -->
+            <div class="book-card">
+                <div class="book-number">10</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Of Mice and Men</h3>
+                    <p>John Steinbeck (1937)</p>
+                    <p>Banned for offensive language and racial themes</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Mice-Men-John-Steinbeck/dp/0140177396" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 11 -->
+            <div class="book-card">
+                <div class="book-number">11</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Fahrenheit 451</h3>
+                    <p>Ray Bradbury (1953)</p>
+                    <p>Banned for political themes and offensive language</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Fahrenheit-451-Ray-Bradbury/dp/1451673310" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 12 -->
+            <div class="book-card">
+                <div class="book-number">12</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Ulysses</h3>
+                    <p>James Joyce (1922)</p>
+                    <p>Banned for sexual content</p>
+                    <div class="book-links">
+                        <a href="https://www.gutenberg.org/ebooks/4300" class="book-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Project Gutenberg
+                        </a>
+                        <a href="https://www.amazon.com/Ulysses-James-Joyce/dp/0679722769" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 13 -->
+            <div class="book-card">
+                <div class="book-number">13</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>The Great Gatsby</h3>
+                    <p>F. Scott Fitzgerald (1925)</p>
+                    <p>Banned for language and sexual references</p>
+                    <div class="book-links">
+                        <a href="https://www.gutenberg.org/ebooks/64317" class="book-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Project Gutenberg
+                        </a>
+                        <a href="https://www.amazon.com/Great-Gatsby-F-Scott-Fitzgerald/dp/0743273567" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 14 -->
+            <div class="book-card">
+                <div class="book-number">14</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>A Clockwork Orange</h3>
+                    <p>Anthony Burgess (1962)</p>
+                    <p>Banned for violence and sexual content</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Clockwork-Orange-Anthony-Burgess/dp/0393312836" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 15 -->
+            <div class="book-card">
+                <div class="book-number">15</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Beloved</h3>
+                    <p>Toni Morrison (1987)</p>
+                    <p>Banned for violence and sexual content</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Beloved-Toni-Morrison/dp/1400033411" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional books would continue here -->
+            
+            <!-- Book 96 -->
+            <div class="book-card">
+                <div class="book-number">96</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>The Kite Runner</h3>
+                    <p>Khaled Hosseini (2003)</p>
+                    <p>Banned for sexual violence and offensive language</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Kite-Runner-Khaled-Hosseini/dp/159463193X" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 97 -->
+            <div class="book-card">
+                <div class="book-number">97</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Persepolis</h3>
+                    <p>Marjane Satrapi (2000)</p>
+                    <p>Banned for political themes and offensive images</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Persepolis-Complete-Marjane-Satrapi/dp/0375714839" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 98 -->
+            <div class="book-card">
+                <div class="book-number">98</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Their Eyes Were Watching God</h3>
+                    <p>Zora Neale Hurston (1937)</p>
+                    <p>Banned for sexual content</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Their-Eyes-Were-Watching-God/dp/0060838671" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 99 -->
+            <div class="book-card">
+                <div class="book-number">99</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>Invisible Man</h3>
+                    <p>Ralph Ellison (1952)</p>
+                    <p>Banned for sexual content and offensive language</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Invisible-Man-Ralph-Ellison/dp/0679601392" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Book 100 -->
+            <div class="book-card">
+                <div class="book-number">100</div>
+                <div class="book-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>The Handmaid's Tale</h3>
+                    <p>Margaret Atwood (1985)</p>
+                    <p>Banned for sexual content and political themes</p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/Handmaids-Tale-Margaret-Atwood/dp/038549081X" class="book-link" target="_blank">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="discussion">
+            <h2>Why Do Books Get Banned?</h2>
+            <p>Book banning has a long history, often tied to political, religious, or moral concerns. While some argue that certain content should be restricted to protect vulnerable audiences, others see censorship as a threat to free speech and intellectual freedom.</p>
+            
+            <p>Common patterns in book challenges include:</p>
+            <ul>
+                <li>Books that explore LGBTQ+ themes are frequently challenged in school libraries</li>
+                <li>Works dealing with racial issues often face challenges</li>
+                <li>Classic literature is sometimes banned for language that was acceptable when written but is now considered offensive</li>
+                <li>Young adult books that deal with real-world issues like suicide, drug use, or sexuality are often targeted</li>
+            </ul>
+            
+            <p>Organizations like the American Library Association's Office for Intellectual Freedom track book challenges and promote the freedom to read through events like Banned Books Week.</p>
+        </div>
+
+        <div class="related-topics">
+            <div class="topic-card">
+                <h3>Literary Organizations</h3>
+                <div class="topic-links">
+                    <a href="https://www.ala.org/advocacy/bbooks" class="topic-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> ALA Banned Books Week
+                    </a>
+                    <a href="https://pen.org/" class="topic-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> PEN America
+                    </a>
+                    <a href="https://www.ncac.org/" class="topic-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> National Coalition Against Censorship
+                    </a>
+                    <a href="https://www.gutenberg.org/" class="topic-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Project Gutenberg
+                    </a>
+                </div>
+            </div>
+            
+            <div class="topic-card">
+                <h3>Related Topics</h3>
+                <div class="topic-links">
+                    <a href="https://www.google.com/search?q=history+of+book+banning" class="topic-link" target="_blank">
+                        <i class="fas fa-search"></i> History of Book Banning
+                    </a>
+                    <a href="https://www.google.com/search?q=first+amendment+rights" class="topic-link" target="_blank">
+                        <i class="fas fa-search"></i> First Amendment Rights
+                    </a>
+                    <a href="https://www.google.com/search?q=intellectual+freedom" class="topic-link" target="_blank">
+                        <i class="fas fa-search"></i> Intellectual Freedom
+                    </a>
+                    <a href="https://www.google.com/search?q=banned+books+week+events" class="topic-link" target="_blank">
+                        <i class="fas fa-search"></i> Banned Books Week Events
+                    </a>
+                </div>
+            </div>
+            
+            <div class="topic-card">
+                <h3>Academic Resources</h3>
+                <div class="topic-links">
+                    <a href="https://scholar.google.com/scholar?q=book+banning+research" class="topic-link" target="_blank">
+                        <i class="fas fa-graduation-cap"></i> Research on Book Banning
+                    </a>
+                    <a href="https://www.google.com/search?q=teaching+banned+books" class="topic-link" target="_blank">
+                        <i class="fas fa-chalkboard-teacher"></i> Teaching Banned Books
+                    </a>
+                    <a href="https://www.google.com/search?q=literary+censorship+history" class="topic-link" target="_blank">
+                        <i class="fas fa-history"></i> Literary Censorship History
+                    </a>
+                    <a href="https://www.google.com/search?q=notable+censorship+cases" class="topic-link" target="_blank">
+                        <i class="fas fa-gavel"></i> Notable Censorship Cases
+                    </a>
+                </div>
+            </div>
+            
+            <div class="topic-card">
+                <h3>Further Reading</h3>
+                <div class="topic-links">
+                    <a href="https://www.google.com/search?q=books+about+censorship" class="topic-link" target="_blank">
+                        <i class="fas fa-book"></i> Books About Censorship
+                    </a>
+                    <a href="https://www.google.com/search?q=author+perspectives+on+banning" class="topic-link" target="_blank">
+                        <i class="fas fa-pen-fancy"></i> Author Perspectives
+                    </a>
+                    <a href="https://www.google.com/search?q=effect+of+banning+on+literature" class="topic-link" target="_blank">
+                        <i class="fas fa-chart-line"></i> Effects on Literature
+                    </a>
+                    <a href="https://www.google.com/search?q=international+book+banning" class="topic-link" target="_blank">
+                        <i class="fas fa-globe"></i> International Book Banning
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        
+        <section style="margin-top:50px;">
+            <h2 style="text-align:center;font-size:2.2rem;margin-bottom:10px;">Updated November 30, 2026 — Recent Books</h2>
+            <p style="text-align:center;max-width:900px;margin:0 auto 15px;">Scanned against the newest lists available: ALA's Top 10 Most Challenged Books of <strong>2025</strong> (4,235 unique titles challenged that year — the second-highest ALA has ever documented; 5,668 titles banned, the highest censorship rate since 1990) and PEN America's Most Banned Books of the <strong>2025-26 school year</strong> (more than 11,000 instances of bans, nearly 7,000 unique titles), cross-checked with ALA 2024 and PEN 2024-25.</p>
+            <p style="text-align:center;max-width:900px;margin:0 auto;">Three titles from the classic list below are back at the top of the recent lists: <em>A Clockwork Orange</em> (#14 — PEN's #1 in 2024-25, ALA tied #8 in 2025), <em>The Handmaid's Tale</em> (#100 — PEN tied #4 in 2025-26, 21 bans) and <em>The Kite Runner</em> (#96 — PEN tied #8 in 2025-26, 20 bans). The 32 cards below are the recent titles that were <em>not</em> already on this page.</p>
+            <div class="books-grid">
+            <!-- Recent R1 -->
+            <div class="book-card">
+                <div class="book-number">R1</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Sold</h3>
+                    <p>Patricia McCormick (2006)</p>
+                    <p>ALA 2025 #1 most challenged; PEN 2025-26 #1 — 25 school bans. Challenged for sexual content / depiction of sexual assault (child trafficking).</p>
+                    <p><strong>ALA 2025 · PEN 2025-26</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Sold+Patricia+McCormick" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R2 -->
+            <div class="book-card">
+                <div class="book-number">R2</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Speak</h3>
+                    <p>Laurie Halse Anderson (1999)</p>
+                    <p>PEN 2025-26 #2 — 23 bans. Challenged for depiction of sexual assault.</p>
+                    <p><strong>PEN 2025-26</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Speak+Laurie+Halse+Anderson" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R3 -->
+            <div class="book-card">
+                <div class="book-number">R3</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Gender Queer: A Memoir</h3>
+                    <p>Maia Kobabe (2019)</p>
+                    <p>ALA #1 in 2021, 2022 and 2023; ALA 2024 #2; ALA 2025 #3. Challenged for LGBTQIA+ content, claimed to be sexually explicit.</p>
+                    <p><strong>ALA 2021-2025</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Gender+Queer%3A+A+Memoir+Maia+Kobabe" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R4 -->
+            <div class="book-card">
+                <div class="book-number">R4</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>All Boys Aren&#x27;t Blue</h3>
+                    <p>George M. Johnson (2020)</p>
+                    <p>ALA 2024 #1 (39 challenges); ALA 2023 #2; PEN 2024-25 top 10. Challenged for LGBTQIA+ content, claimed to be sexually explicit.</p>
+                    <p><strong>ALA 2024 · PEN 2024-25</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=All+Boys+Aren%27t+Blue+George+M.+Johnson" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R5 -->
+            <div class="book-card">
+                <div class="book-number">R5</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>The Perks of Being a Wallflower</h3>
+                    <p>Stephen Chbosky (1999)</p>
+                    <p>ALA 2025 #2; ALA 2024 tied #3; PEN 2025-26 tied #12 — 19 bans. Challenged for sexual content, LGBTQIA+ content, sexual assault, drug use, profanity.</p>
+                    <p><strong>ALA 2024-2025 · PEN</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=The+Perks+of+Being+a+Wallflower+Stephen+Chbosky" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R6 -->
+            <div class="book-card">
+                <div class="book-number">R6</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>The Bluest Eye</h3>
+                    <p>Toni Morrison (1970)</p>
+                    <p>ALA 2024 tied #3 (35 challenges); ALA 2023 #6. Challenged for depiction of sexual assault and incest, claimed to be sexually explicit, EDI content.</p>
+                    <p><strong>ALA 2023-2024</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=The+Bluest+Eye+Toni+Morrison" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R7 -->
+            <div class="book-card">
+                <div class="book-number">R7</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Empire of Storms</h3>
+                    <p>Sarah J. Maas (2016)</p>
+                    <p>ALA 2025 #4; PEN 2024-25 — banned in 12+ districts. Challenged for sexual content.</p>
+                    <p><strong>ALA 2025 · PEN 2024-25</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Empire+of+Storms+Sarah+J.+Maas" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R8 -->
+            <div class="book-card">
+                <div class="book-number">R8</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Last Night at the Telegraph Club</h3>
+                    <p>Malinda Lo (2021)</p>
+                    <p>ALA 2025 tied #5; PEN 2024-25 #4 — 19 bans. National Book Award winner, challenged for LGBTQIA+ content.</p>
+                    <p><strong>ALA 2025 · PEN 2024-25</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Last+Night+at+the+Telegraph+Club+Malinda+Lo" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R9 -->
+            <div class="book-card">
+                <div class="book-number">R9</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Tricks</h3>
+                    <p>Ellen Hopkins (2009)</p>
+                    <p>ALA 2025 tied #5; ALA 2024 #5; ALA 2023 tied #7. Challenged for claimed sexual explicitness.</p>
+                    <p><strong>ALA 2023-2025</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Tricks+Ellen+Hopkins" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R10 -->
+            <div class="book-card">
+                <div class="book-number">R10</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>A Court of Thorns and Roses</h3>
+                    <p>Sarah J. Maas (2015)</p>
+                    <p>ALA 2025 #7; PEN 2024-25 tied #10 — 16 bans; PEN 2025-26 lists the series among the most banned. Challenged for sexual content.</p>
+                    <p><strong>ALA 2025 · PEN</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=A+Court+of+Thorns+and+Roses+Sarah+J.+Maas" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R11 -->
+            <div class="book-card">
+                <div class="book-number">R11</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Identical</h3>
+                    <p>Ellen Hopkins (2008)</p>
+                    <p>ALA 2025 tied #8; PEN 2025-26 tied #4 — 21 bans. Challenged for sexual content, abuse themes.</p>
+                    <p><strong>ALA 2025 · PEN 2025-26</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Identical+Ellen+Hopkins" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R12 -->
+            <div class="book-card">
+                <div class="book-number">R12</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Looking for Alaska</h3>
+                    <p>John Green (2005)</p>
+                    <p>ALA 2025 tied #8; ALA 2024 tied #6; PEN 2025-26 tied #4 — 21 bans. Challenged for claimed sexual explicitness.</p>
+                    <p><strong>ALA 2024-2025 · PEN</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Looking+for+Alaska+John+Green" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R13 -->
+            <div class="book-card">
+                <div class="book-number">R13</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Storm and Fury</h3>
+                    <p>Jennifer L. Armentrout (2019)</p>
+                    <p>ALA 2025 tied #8; PEN 2024-25 tied #10 — 16 bans. Challenged for sexual content.</p>
+                    <p><strong>ALA 2025 · PEN 2024-25</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Storm+and+Fury+Jennifer+L.+Armentrout" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R14 -->
+            <div class="book-card">
+                <div class="book-number">R14</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Crank</h3>
+                    <p>Ellen Hopkins (2004)</p>
+                    <p>PEN 2025-26 #3 — 22 bans; ALA 2024 tied #8. Challenged for sexual content and depiction of drug use. Hopkins was PEN&#x27;s second most-banned author in 2024-25.</p>
+                    <p><strong>PEN 2025-26 · ALA 2024</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Crank+Ellen+Hopkins" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R15 -->
+            <div class="book-card">
+                <div class="book-number">R15</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Kingdom of Ash</h3>
+                    <p>Sarah J. Maas (2018)</p>
+                    <p>PEN 2025-26 tied #4 — 21 bans; PEN 2024-25 — banned in 12+ districts.</p>
+                    <p><strong>PEN 2025-26</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Kingdom+of+Ash+Sarah+J.+Maas" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R16 -->
+            <div class="book-card">
+                <div class="book-number">R16</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Glass</h3>
+                    <p>Ellen Hopkins (2007)</p>
+                    <p>PEN 2025-26 tied #8 — 20 bans. Sequel to Crank, challenged for drug-use depiction.</p>
+                    <p><strong>PEN 2025-26</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Glass+Ellen+Hopkins" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R17 -->
+            <div class="book-card">
+                <div class="book-number">R17</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Tilt</h3>
+                    <p>Ellen Hopkins (2012)</p>
+                    <p>PEN 2025-26 tied #8 — 20 bans; PEN 2024-25 — banned in 12+ districts.</p>
+                    <p><strong>PEN 2025-26</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Tilt+Ellen+Hopkins" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R18 -->
+            <div class="book-card">
+                <div class="book-number">R18</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Thirteen Reasons Why</h3>
+                    <p>Jay Asher (2007)</p>
+                    <p>PEN 2025-26 tied #12 — 19 bans; PEN 2024-25 — banned in 12+ districts. Challenged for depiction of suicide.</p>
+                    <p><strong>PEN 2025-26</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Thirteen+Reasons+Why+Jay+Asher" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R19 -->
+            <div class="book-card">
+                <div class="book-number">R19</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>The Lovely Bones</h3>
+                    <p>Alice Sebold (2002)</p>
+                    <p>PEN 2025-26 tied #12 — 19 bans. Challenged for violence and sexual content.</p>
+                    <p><strong>PEN 2025-26</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=The+Lovely+Bones+Alice+Sebold" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R20 -->
+            <div class="book-card">
+                <div class="book-number">R20</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>The Fault in Our Stars</h3>
+                    <p>John Green (2012)</p>
+                    <p>PEN 2025-26 tied #12 — 19 bans. Challenged for sexual references and language.</p>
+                    <p><strong>PEN 2025-26</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=The+Fault+in+Our+Stars+John+Green" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R21 -->
+            <div class="book-card">
+                <div class="book-number">R21</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Fallout</h3>
+                    <p>Ellen Hopkins (2010)</p>
+                    <p>PEN 2025-26 tied #12 — 19 bans. Conclusion of the Crank trilogy.</p>
+                    <p><strong>PEN 2025-26</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Fallout+Ellen+Hopkins" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R22 -->
+            <div class="book-card">
+                <div class="book-number">R22</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>A Court of Mist and Fury</h3>
+                    <p>Sarah J. Maas (2016)</p>
+                    <p>PEN 2024-25 #5 — 18 bans; ALA 2022 tied #10. Challenged for sexual content.</p>
+                    <p><strong>PEN 2024-25 · ALA 2022</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=A+Court+of+Mist+and+Fury+Sarah+J.+Maas" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R23 -->
+            <div class="book-card">
+                <div class="book-number">R23</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Breathless</h3>
+                    <p>Jennifer Niven (2020)</p>
+                    <p>PEN 2024-25 tied #2 — 20 bans. Challenged for sexual content.</p>
+                    <p><strong>PEN 2024-25</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Breathless+Jennifer+Niven" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R24 -->
+            <div class="book-card">
+                <div class="book-number">R24</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Forever…</h3>
+                    <p>Judy Blume (1975)</p>
+                    <p>PEN 2024-25 tied #6 — 17 bans. A perennial target since the 1970s for depiction of teen sexuality.</p>
+                    <p><strong>PEN 2024-25</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Forever%E2%80%A6+Judy+Blume" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R25 -->
+            <div class="book-card">
+                <div class="book-number">R25</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Wicked: The Life and Times of the Wicked Witch of the West</h3>
+                    <p>Gregory Maguire (1995)</p>
+                    <p>PEN 2024-25 tied #6 — 17 bans. Challenged for sexual content.</p>
+                    <p><strong>PEN 2024-25</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Wicked%3A+The+Life+and+Times+of+the+Wicked+Witch+of+the+West+Gregory+Maguire" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R26 -->
+            <div class="book-card">
+                <div class="book-number">R26</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Damsel</h3>
+                    <p>Elana K. Arnold (2018)</p>
+                    <p>PEN 2024-25 tied #10 — 16 bans. Printz Honor book, challenged for sexual content.</p>
+                    <p><strong>PEN 2024-25</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Damsel+Elana+K.+Arnold" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R27 -->
+            <div class="book-card">
+                <div class="book-number">R27</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>The DUFF: Designated Ugly Fat Friend</h3>
+                    <p>Kody Keplinger (2010)</p>
+                    <p>PEN 2024-25 tied #10 — 16 bans. Challenged for sexual content and language.</p>
+                    <p><strong>PEN 2024-25</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=The+DUFF%3A+Designated+Ugly+Fat+Friend+Kody+Keplinger" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R28 -->
+            <div class="book-card">
+                <div class="book-number">R28</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Nineteen Minutes</h3>
+                    <p>Jodi Picoult (2007)</p>
+                    <p>PEN 2024-25 tied #10 — 16 bans. Novel about a school shooting, challenged for sexual content.</p>
+                    <p><strong>PEN 2024-25</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Nineteen+Minutes+Jodi+Picoult" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R29 -->
+            <div class="book-card">
+                <div class="book-number">R29</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Flamer</h3>
+                    <p>Mike Curato (2020)</p>
+                    <p>ALA 2024 #10 (27 challenges); ALA 2023 #5. Challenged for LGBTQIA+ content, claimed to be sexually explicit.</p>
+                    <p><strong>ALA 2023-2024</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Flamer+Mike+Curato" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R30 -->
+            <div class="book-card">
+                <div class="book-number">R30</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>This Book Is Gay</h3>
+                    <p>Juno Dawson (2014)</p>
+                    <p>ALA 2023 #3; ALA 2022 tied #13. Challenged for LGBTQIA+ content, claimed to be sexually explicit.</p>
+                    <p><strong>ALA 2022-2023</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=This+Book+Is+Gay+Juno+Dawson" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R31 -->
+            <div class="book-card">
+                <div class="book-number">R31</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Let&#x27;s Talk About It</h3>
+                    <p>Erika Moen and Matthew Nolan (2021)</p>
+                    <p>ALA 2023 #9. Challenged for LGBTQIA+ content, claimed to be sexually explicit.</p>
+                    <p><strong>ALA 2023</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Let%27s+Talk+About+It+Erika+Moen+and+Matthew+Nolan" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent R32 -->
+            <div class="book-card">
+                <div class="book-number">R32</div>
+                <div class="book-image"><i class="fas fa-book"></i></div>
+                <div class="book-info">
+                    <h3>Me and Earl and the Dying Girl</h3>
+                    <p>Jesse Andrews (2012)</p>
+                    <p>ALA 2024 tied #6; ALA 2023 tied #7. Challenged for claimed sexual explicitness and profanity.</p>
+                    <p><strong>ALA 2023-2024</strong></p>
+                    <div class="book-links">
+                        <a href="https://www.amazon.com/s?k=Me+and+Earl+and+the+Dying+Girl+Jesse+Andrews" class="book-link" target="_blank" rel="noopener"><i class="fab fa-amazon"></i> Amazon search</a>
+                    </div>
+                </div>
+            </div>
+            </div>
+            <p style="margin-top:20px;text-align:center;">Sources: <a href="https://www.ala.org/advocacy/bbooks/frequentlychallengedbooks/top10" target="_blank" rel="noopener" style="color:#fff;">ALA — Most Challenged Books</a> · <a href="https://www.ala.org/news/2025/04/american-library-association-kicks-national-library-week-top-10-most-challenged-books" target="_blank" rel="noopener" style="color:#fff;">ALA — Top 10 of 2024</a> · <a href="https://pen.org/banned-books-list-2026/" target="_blank" rel="noopener" style="color:#fff;">PEN America — Banned Books List 2026 (2025-26)</a> · <a href="https://pen.org/banned-books-list-2025/" target="_blank" rel="noopener" style="color:#fff;">PEN America — Banned Books List 2025 (2024-25)</a></p>
+        </section>
+
+        <section style="margin-top:50px;">
+            <h2 style="text-align:center;font-size:2.2rem;margin-bottom:10px;">Not Just Books — Articles &amp; Journals</h2>
+            <p style="text-align:center;max-width:900px;margin:0 auto;">The same machinery that pulls novels off shelves also reaches periodicals, student newspapers, scholarly journals and the articles inside them — sometimes by removal, sometimes by a subscription denied, an issue never mailed, a journal that simply doesn't come out, or a manuscript ordered withdrawn before anyone can read it.</p>
+            <div class="books-grid">
+            <!-- Article A1 -->
+            <div class="book-card">
+                <div class="book-number">A1</div>
+                <div class="book-image"><i class="fas fa-newspaper"></i></div>
+                <div class="book-info">
+                    <h3>The Spectrum — Hazelwood East High School student newspaper (1983 / 1988)</h3>
+                    <p>Articles, not books</p>
+                    <p>Principal removed the student paper&#x27;s articles on teen pregnancy and on divorce before printing. The students sued; in Hazelwood School District v. Kuhlmeier (1988) the U.S. Supreme Court held 5-3 that a school-sponsored student newspaper could be censored — the ruling that still governs student journalism in much of the U.S.</p>
+                    <div class="book-links">
+                        <a href="https://en.wikipedia.org/wiki/Hazelwood_v._Kuhlmeier" class="book-link" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Case: Hazelwood v. Kuhlmeier</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article A2 -->
+            <div class="book-card">
+                <div class="book-number">A2</div>
+                <div class="book-image"><i class="fas fa-newspaper"></i></div>
+                <div class="book-info">
+                    <h3>Sports Illustrated — Swimsuit Issue (1988 / 2007 / 2016)</h3>
+                    <p>Magazine</p>
+                    <p>The most-cited challenged item in an Iowa study of school-library censorship. Schools kept it behind the counter; in 2007 the publisher itself withheld the issue from school and library subscribers without notice, which Library Journal and the ALA called censorship; challenged again in a public library in 2016.</p>
+                    <div class="book-links">
+                        <a href="https://www.libraryjournal.com/story/sports-illustrated-withholds-swimsuit-issue-from-libraries-schools" class="book-link" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Library Journal</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article A3 -->
+            <div class="book-card">
+                <div class="book-number">A3</div>
+                <div class="book-image"><i class="fas fa-newspaper"></i></div>
+                <div class="book-info">
+                    <h3>Ms., Seventeen, Rolling Stone, YM and Hot Rod (1994-95 school year)</h3>
+                    <p>Magazines in school libraries</p>
+                    <p>People for the American Way&#x27;s annual censorship survey found these magazines among the periodicals challenged in school libraries that year — some removed, others moved to less accessible shelves — alongside student newspapers and plays.</p>
+                    <div class="book-links">
+                        <a href="https://www.thefreelibrary.com/Censorship+in+the+schools.-a017484661" class="book-link" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Censorship in the schools</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article A4 -->
+            <div class="book-card">
+                <div class="book-number">A4</div>
+                <div class="book-image"><i class="fas fa-newspaper"></i></div>
+                <div class="book-info">
+                    <h3>The New York Times — library subscription, Citrus County, Florida (2019)</h3>
+                    <p>Newspaper</p>
+                    <p>County commissioners voted against funding the public library&#x27;s digital New York Times subscription, citing political disagreement with the paper. The National Coalition Against Censorship flagged it as viewpoint-based denial of access to a periodical — no book needed.</p>
+                    <div class="book-links">
+                        <a href="https://ncac.org/topic/libraries/page/2" class="book-link" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> NCAC — Libraries</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article A5 -->
+            <div class="book-card">
+                <div class="book-number">A5</div>
+                <div class="book-image"><i class="fas fa-newspaper"></i></div>
+                <div class="book-info">
+                    <h3>MMWR — Morbidity and Mortality Weekly Report, CDC (January 2025)</h3>
+                    <p>Scientific / public-health journal</p>
+                    <p>Under an HHS communications freeze, the CDC&#x27;s weekly journal failed to publish on Jan. 23 and Jan. 30, 2025 — the first gap in its more than 60-year run, through 9/11, holidays and earlier transitions. The held issues carried H5N1 bird-flu findings.</p>
+                    <div class="book-links">
+                        <a href="http://www.healio.com/news/infectious-disease/20250124/famed-cdc-journal-goes-unpublished-amid-hhs-communications-freeze" class="book-link" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Healio / former CDC directors</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article A6 -->
+            <div class="book-card">
+                <div class="book-number">A6</div>
+                <div class="book-image"><i class="fas fa-newspaper"></i></div>
+                <div class="book-info">
+                    <h3>CDC manuscripts in outside journals — NEJM, JAMA and others (Jan. 31, 2025)</h3>
+                    <p>Journal articles in submission</p>
+                    <p>CDC ordered its scientists to retract or pause manuscripts under consideration at any medical or scientific journal — not just CDC publications — if they contained listed terms including &#x27;gender,&#x27; &#x27;transgender,&#x27; &#x27;pregnant person,&#x27; &#x27;LGBT&#x27; and &#x27;non-binary,&#x27; terms that appear in ordinary study demographics.</p>
+                    <div class="book-links">
+                        <a href="https://climate.law.columbia.edu/content/cdc-orders-retraction-or-pause-publication-research-manuscripts" class="book-link" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Columbia Law — Sabin Center</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article A7 -->
+            <div class="book-card">
+                <div class="book-number">A7</div>
+                <div class="book-image"><i class="fas fa-newspaper"></i></div>
+                <div class="book-info">
+                    <h3>Biomedical literature vs. the 2025 term lists (2025 study)</h3>
+                    <p>Journal literature at scale</p>
+                    <p>A 2025 study in the Journal of the American Medical Informatics Association searched PubMed 1996-2024 against the leaked CDC / NSF / NSA term lists: at least 36.3% of the biomedical literature — more than 10 million records — would be flagged for review or modification.</p>
+                    <div class="book-links">
+                        <a href="https://pubmed.ncbi.nlm.nih.gov/40471674/" class="book-link" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> PubMed — JAMIA, 2025;32(7):1199-1205</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article A8 -->
+            <div class="book-card">
+                <div class="book-number">A8</div>
+                <div class="book-image"><i class="fas fa-newspaper"></i></div>
+                <div class="book-info">
+                    <h3>U.S. journals and Iranian authors — OFAC sanctions (2013, and again reported 2025)</h3>
+                    <p>Scholarly journals</p>
+                    <p>U.S.-owned journals, including The American Journal of Cardiology, told authors they could not even handle manuscripts by scientists employed by the Government of Iran under OFAC sanctions — reported in a Lancet open letter in 2013, with Iranian journal editors reporting a new round of sanctions-based rejections, including at the proof stage, in 2025.</p>
+                    <div class="book-links">
+                        <a href="http://www.thelancet.com/journals/lancet/article/PIIS0140-6736%2813%2961693-1/fulltext" class="book-link" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> The Lancet — open letter</a>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>This collection represents frequently challenged books based on data from the American Library Association and other sources.</p>
+            <p>Updated November 30, 2026 — classic list as originally published (20 titles shown of the 100 in its title), plus 32 recent titles and 8 article/journal cases above. © 2023 Banned Books Library | Created with <i class="fas fa-heart" style="color: #8e44ad;"></i></p>
+        </footer>
+    </div>
+
+    <script>
+        // Search functionality
+        document.getElementById('search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const bookCards = document.querySelectorAll('.book-card');
+            
+            bookCards.forEach(card => {
+                const bookTitle = card.querySelector('h3').textContent.toLowerCase();
+                const author = card.querySelector('p').textContent.toLowerCase();
+                
+                if (bookTitle.includes(searchTerm) || author.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Category filtering
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const category = this.textContent;
+                
+                // Simple filter implementation
+                const bookCards = document.querySelectorAll('.book-card');
+                
+                bookCards.forEach(card => {
+                    if (category === 'All') {
+                        card.style.display = 'block';
+                    } else if (category === 'Classics' && parseInt(card.querySelector('.book-number').textContent) <= 30) {
+                        card.style.display = 'block';
+                    } else if (category === 'Young Adult' && parseInt(card.querySelector('.book-number').textContent) > 30 && 
+                               parseInt(card.querySelector('.book-number').textContent) <= 60) {
+                        card.style.display = 'block';
+                    } else if (category === 'Modern' && parseInt(card.querySelector('.book-number').textContent) > 60 && 
+                               parseInt(card.querySelector('.book-number').textContent) <= 80) {
+                        card.style.display = 'block';
+                    } else if (category === 'Non-Fiction' && parseInt(card.querySelector('.book-number').textContent) > 80) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
