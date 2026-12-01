@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Library - Steve's Web Desk</title>
+<style>
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #f4f1ea;
+    color: #2b2b2b;
+    margin: 0;
+    padding: 2rem 1rem;
+  }
+  .desk {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #fffdf8;
+    border: 1px solid #d8d2c4;
+    border-radius: 10px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+  h1 {
+    margin-top: 0;
+    font-size: 1.9rem;
+    border-bottom: 2px solid #d8d2c4;
+    padding-bottom: 0.5rem;
+  }
+  h2 {
+    margin-top: 2rem;
+    font-size: 1.35rem;
+    border-bottom: 1px solid #e3dcc9;
+    padding-bottom: 0.3rem;
+  }
+  h3 {
+    margin-top: 1.4rem;
+    font-size: 1.1rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    border-bottom: 1px solid #eee7d8;
+    padding: 0.45rem 0.25rem;
+    line-height: 1.45;
+  }
+  li:last-child {
+    border-bottom: none;
+  }
+  a {
+    color: #1a4f8b;
+    text-decoration: none;
+    font-size: 1.05rem;
+  }
+  a:hover {
+    background: #f0ead9;
+    color: #0d2f57;
+  }
+
+  .headtable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+  }
+  .headtable td {
+    vertical-align: top;
+    padding: 0.25rem;
+  }
+  .colside {
+    width: 22%;
+  }
+  .colmid {
+    width: 56%;
+    text-align: center;
+  }
+  .sidehead {
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+  }
+
+
+  .rightlist {
+    margin: 0.6rem 0 0;
+    padding-left: 1.2rem;
+    text-align: left;
+  }
+  .rightlist li {
+    border-bottom: none;
+    padding: 0.15rem 0;
+    font-size: 0.98rem;
+  }
+  .rightlist a {
+    display: inline;
+    padding: 0;
+    font-size: 0.98rem;
+  }
+  .placeholderish {
+    color: #9a917e;
+    font-style: italic;
+  }
+  .btnstack {
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0;
+  }
+  .btnstack li {
+    border-bottom: none;
+    padding: 0.2rem 0;
+    text-align: center;
+  }
+  .libbtn.small {
+    font-size: 0.92rem;
+    padding: 0.35rem 0.55rem;
+  }
+  .govlist {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .govlist li {
+    border-bottom: none;
+    padding: 0.15rem 0;
+    font-size: 0.98rem;
+  }
+  .govlist a {
+    display: inline;
+    padding: 0;
+    font-size: 0.98rem;
+  }
+  .soonlist {
+    margin: 0;
+    padding-left: 1.2rem;
+    list-style: decimal;
+  }
+  .soonlist li {
+    border-bottom: none;
+    padding: 0.15rem 0;
+    color: #9a917e;
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+  .libbtn {
+    display: inline-block;
+    background: #f3ecd9;
+    border: 1px solid #c9c2ae;
+    border-radius: 6px;
+    padding: 0.5rem 0.7rem;
+    font-size: 1rem;
+  }
+  .funhead {
+    font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive;
+    font-size: 2.3rem;
+    font-weight: bold;
+    text-align: center;
+    color: #b3541e;
+    letter-spacing: 0.04em;
+    margin: 0.5rem auto 0.8rem;
+    text-shadow: 2px 2px 0 #f3ecd9;
+  }
+  .backlink {
+    font-size: 0.95rem;
+  }
+  .intro {
+    line-height: 1.55;
+  }
+
+  .stackl { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+  .stackl li { border-bottom: none; padding: 0.2rem 0; text-align: left; }
+  .stackl .libbtn { display: block; text-align: left; }
+  .stackr { list-style: none; margin: 0; padding: 0; }
+  .stackr li { border-bottom: none; padding: 0.2rem 0; text-align: right; }
+  .subcols { width: 100%; border-collapse: collapse; }
+  .subcols td { vertical-align: top; padding: 0 0 0 0.6rem; }
+  .subcols td:first-child { padding-left: 0; }
+
+  .socialcol { text-align: right; }
+  .socialcol .stackr { display: inline-block; text-align: right; }
+</style>
+</head>
+<body>
+  <table class="headtable">
+    <tr>
+      <td class="colside">
+        <div class="sidehead">Government</div>
+        <ul class="stackl">
+          <li><a class="libbtn small" href="https://www.cityofdefiance.com/">Defiance City</a></li>
+          <li><a class="libbtn small" href="https://www.defiance-county.com/">Defiance County</a></li>
+          <li><a class="libbtn small" href="https://ohio.gov/">Ohio State</a></li>
+          <li><a class="libbtn small" href="https://www.usa.gov/">Federal Government</a></li>
+          <li><a class="libbtn small" href="https://www.un.org/">United Nations</a></li>
+          <li><a class="libbtn small" href="https://www.ed.gov/">Department of Education</a></li>
+          <li><a class="libbtn small" href="https://www.hhs.gov/">Department of Health</a></li>
+        </ul>
+      </td>
+      <td class="colmid">
+        <a href="https://copilot.microsoft.com/" title="Copilot"><img src="robots-header.jpg" alt="Cute robots holding open doors across a meadow" style="display:block; width:100%; max-width:1200px; margin:0 auto 1rem; border-radius:10px;"></a>
+        <div class="funhead">Caeled's Search Engine</div>
+        <div style="text-align: center; margin-top: 0.6rem;"><a class="libbtn small" href="https://web.archive.org/">Wayback Machine</a> <a class="libbtn small" href="https://caeled.github.io/everyday-cool/projects/a-library/BannedBooks.html">Banned Books</a></div>
+      </td>
+      <td class="colside">
+        <table class="subcols"><tr>
+          <td>
+            <ul class="stackr">
+              <li><a class="libbtn" href="http://caeled.geekgalaxy.com/web/steve/phoenix/DigitalLibrary.html">Digital Library</a></li>
+              <li><a class="libbtn small" href="AudioArchive.html">Audio Archive</a></li>
+              <li><a class="libbtn small" href="https://notebook.google.com/notebook/0d70e944-e6cc-4485-a888-f71f4419168b">Knowledge Bases</a></li>
+              <li><a class="libbtn small" href="https://www.uchicagomedicine.org/">Chicago Clinic</a></li>
+              <li><a class="libbtn small" href="https://www.mayoclinic.org/">Mayo Clinic</a></li>
+              <li><a class="libbtn small" href="https://www.mercy.com/">Mercy Health</a></li>
+              <li><a class="libbtn small" href="https://www.promedica.org/">ProMedica Health</a></li>
+            </ul>
+          </td>
+          <td class="socialcol">
+            <div class="sidehead" style="text-align: right;">Social Media</div>
+            <ul class="stackr">
+              <li><a class="libbtn small" href="https://www.facebook.com/">Facebook</a></li>
+              <li><a class="libbtn small" href="https://www.reddit.com/">Reddit</a></li>
+              <li><a class="libbtn small" href="https://www.instagram.com/">Instagram</a></li>
+              <li><a class="libbtn small" href="https://truthsocial.com/">Truth Social</a></li>
+              <li><a class="libbtn small" href="https://www.linkedin.com/in/stevendouglaspowell">LinkedIn</a></li>
+              <li><a class="libbtn small" href="https://x.com/">X</a></li>
+              <li><a class="libbtn small" href="https://www.youtube.com/">YouTube</a></li>
+              <li><a class="libbtn small" href="https://stevendouglaspowell.substack.com">Substack</a></li>
+              <li><a class="libbtn small" href="https://github.com/caeled">GitHub</a></li>
+            </ul>
+          </td>
+        </tr></table>
+      
+      </td>
+    </tr>
+  </table>
+  <div class="desk" style="margin-top: 1.5rem;">
+    <h2 id="search" style="margin-top: 0;">Search</h2>
+    <form onsubmit="return deskSearch(this)">
+      <input type="text" name="q" placeholder="Type your search..." required
+             style="width: 55%; padding: 0.45rem; font-size: 1rem; vertical-align: top;">
+      <details class="picker">
+        <summary id="engineSummary">Google</summary>
+        <div class="panel">
+          <label><input type="checkbox" name="engine" value="https://www.google.com/search?q=" data-name="Google" checked> Google</label>
+          <label><input type="checkbox" name="engine" value="https://www.bing.com/search?q=" data-name="Microsoft Bing"> Microsoft Bing</label>
+          <label><input type="checkbox" name="engine" value="https://duckduckgo.com/?q=" data-name="DuckDuckGo"> DuckDuckGo</label>
+          <label><input type="checkbox" name="engine" value="https://search.brave.com/search?q=" data-name="Brave Search"> Brave Search</label>
+          <label><input type="checkbox" name="engine" value="https://search.yahoo.com/search?p=" data-name="Yahoo! Search"> Yahoo! Search</label>
+          <label><input type="checkbox" name="engine" value="https://www.baidu.com/s?wd=" data-name="Baidu"> Baidu</label>
+          <label><input type="checkbox" name="engine" value="https://yandex.com/search/?text=" data-name="Yandex"> Yandex</label>
+          <label><input type="checkbox" name="engine" value="https://www.ecosia.org/search?q=" data-name="Ecosia"> Ecosia</label>
+          <label><input type="checkbox" name="engine" value="https://www.startpage.com/sp/search?query=" data-name="Startpage"> Startpage</label>
+          <label><input type="checkbox" name="engine" value="https://www.qwant.com/?q=" data-name="Qwant"> Qwant</label>
+          <label><input type="checkbox" name="engine" value="https://www.mojeek.com/search?q=" data-name="Mojeek"> Mojeek</label>
+          <label><input type="checkbox" name="engine" value="https://kagi.com/search?q=" data-name="Kagi"> Kagi</label>
+          <label><input type="checkbox" name="engine" value="https://www.dogpile.com/serp?q=" data-name="Dogpile"> Dogpile</label>
+          <label><input type="checkbox" name="engine" value="https://www.metacrawler.com/serp?q=" data-name="MetaCrawler"> MetaCrawler</label>
+          <label><input type="checkbox" name="engine" value="https://www.webcrawler.com/serp?q=" data-name="WebCrawler"> WebCrawler</label>
+          <label><input type="checkbox" name="engine" value="https://search.lycos.com/web/?q=" data-name="Lycos"> Lycos</label>
+          <label><input type="checkbox" name="engine" value="https://swisscows.com/en/web?query=" data-name="Swisscows"> Swisscows</label>
+          <label><input type="checkbox" name="engine" value="https://you.com/search?q=" data-name="You.com"> You.com</label>
+          <label><input type="checkbox" name="engine" value="https://yep.com/search?q=" data-name="Yep"> Yep</label>
+          <label><input type="checkbox" name="engine" value="https://www.sogou.com/web?query=" data-name="Sogou"> Sogou</label>
+          <label><input type="checkbox" name="engine" value="https://scholar.google.com/scholar?q=" data-name="Google Scholar"> Google Scholar</label>
+          <label><input type="checkbox" name="engine" value="https://openverse.org/search?q=" data-name="Openverse"> Openverse</label>
+          <label><input type="checkbox" name="engine" value="https://www.shodan.io/search?query=" data-name="Shodan"> Shodan</label>
+        </div>
+      </details>
+      <button type="submit" style="padding: 0.45rem 0.9rem; font-size: 1rem; vertical-align: top;">Go</button>
+      <p style="margin: 0.5rem 0 0; font-size: 0.9rem; color: #6b6353;">If only one tab opens, your browser blocked the rest as pop-ups: click the pop-up icon at the right end of the address bar, choose "Always allow pop-ups and redirects" for this site, and search again. You only have to do that once.</p>
+    </form>
+  </div>
+  <style>
+    .picker { display: inline-block; position: relative; vertical-align: top; }
+    .picker summary {
+      padding: 0.45rem 0.6rem; font-size: 1rem; cursor: pointer;
+      background: #fff; border: 1px solid #8a8378; border-radius: 3px; min-width: 10rem;
+    }
+    .picker .panel {
+      position: absolute; z-index: 10; left: 0; top: 100%;
+      background: #fffdf8; border: 1px solid #d8d2c4; border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+      max-height: 240px; overflow: auto; padding: 0.4rem 0.6rem; min-width: 12rem;
+    }
+    .picker .panel label { display: block; white-space: nowrap; padding: 0.2rem 0; font-size: 0.98rem; cursor: pointer; }
+  </style>
+  <script>
+    function pickedEngines(f) {
+      return f.querySelectorAll('input[name="engine"]:checked');
+    }
+    function refreshSummary(f) {
+      var names = [];
+      pickedEngines(f).forEach(function (b) { names.push(b.dataset.name); });
+      document.getElementById("engineSummary").textContent =
+        names.length ? (names.length <= 2 ? names.join(", ") : names.length + " engines") : "Pick an engine";
+    }
+    document.querySelectorAll('input[name="engine"]').forEach(function (b) {
+      b.addEventListener("change", function () { refreshSummary(b.form); });
+    });
+    function deskSearch(f) {
+      var q = encodeURIComponent(f.q.value);
+      var picked = pickedEngines(f);
+      if (picked.length === 0) { alert("Pick at least one engine"); return false; }
+      var blocked = 0;
+      picked.forEach(function (b) {
+        var w = window.open(b.value + q, "_blank");
+        if (!w) { blocked++; }
+      });
+      if (blocked > 0) {
+        alert(blocked + " tab(s) were blocked by your browser's pop-up blocker. " +
+              "Click the pop-up icon in the address bar and choose 'Always allow pop-ups' for this site, then search again.");
+      }
+      return false;
+    }
+  </script>
+  <div class="desk">
+    <p class="backlink"><a href="LinkFromPortal.html">&larr; Back to Steve's Web Desk</a></p>
+    <h1>Digital Library</h1>
+    <p class="intro">The reading room of the desk: digital libraries, wikis, and academic paper sites, free and paid, plus the brick-and-mortar libraries of Defiance and the counties around it. Project Gutenberg stands first, where it belongs.</p>
+
+    <h2>Digital Libraries</h2>
+    <ul class="cat">
+      <li><a href="https://www.gutenberg.org/">Project Gutenberg</a> - 70,000+ free public-domain ebooks to download or read online (Free)</li>
+      <li><a href="https://archive.org/">Internet Archive</a> - Massive digital library of books, movies, music, software, and archived websites (Free)</li>
+      <li><a href="https://openlibrary.org/">Open Library</a> - Editable catalog of every book, with millions available to borrow digitally (Free)</li>
+      <li><a href="https://www.hathitrust.org/">HathiTrust</a> - University-partnered repository of millions of scanned books and journals (Mixed: public domain free, more with member login)</li>
+      <li><a href="https://books.google.com/">Google Books</a> - Search inside millions of books; full text for public-domain titles (Mixed: previews free, some titles for purchase)</li>
+      <li><a href="https://www.loc.gov/collections/">Library of Congress Digital Collections</a> - Photos, manuscripts, maps, recordings, and films from America's national library (Free)</li>
+      <li><a href="https://dp.la/">Digital Public Library of America (DPLA)</a> - One search portal across millions of items from US libraries and archives (Free)</li>
+      <li><a href="https://www.europeana.eu/">Europeana</a> - Cultural heritage from thousands of European museums, libraries, and archives (Free)</li>
+      <li><a href="https://www.biodiversitylibrary.org/">Biodiversity Heritage Library</a> - The world's largest open-access library of biodiversity and natural-history literature (Free)</li>
+      <li><a href="https://search.worldcat.org/">WorldCat</a> - Search the combined catalogs of thousands of libraries worldwide at once (Free)</li>
+      <li><a href="https://www.loc.gov/collections/chronicling-america/">Chronicling America</a> - 23M+ searchable pages of historic US newspapers, 1777-1963, from the Library of Congress (Free)</li>
+      <li><a href="https://www.si.edu/openaccess">Smithsonian Open Access</a> - Millions of CC0 images, 3D models, and data from all Smithsonian museums (Free)</li>
+    </ul>
+
+    <h2>Wikis &amp; Reference</h2>
+    <ul class="cat">
+      <li><a href="https://en.wikipedia.org/">Wikipedia</a> - The free encyclopedia anyone can edit; millions of articles in English (Free)</li>
+      <li><a href="https://wikisource.org/">Wikisource</a> - Free library of source texts: books, documents, speeches, and historical works (Free)</li>
+      <li><a href="https://commons.wikimedia.org/">Wikimedia Commons</a> - Repository of freely usable images, sounds, videos, and other media files (Free)</li>
+      <li><a href="https://www.wikibooks.org/">Wikibooks</a> - Open-content textbooks and instructional books written collaboratively (Free)</li>
+      <li><a href="https://www.wikiversity.org/">Wikiversity</a> - Free learning materials, courses, and research projects for all levels (Free)</li>
+      <li><a href="https://plato.stanford.edu/">Stanford Encyclopedia of Philosophy</a> - Scholarly, peer-reviewed encyclopedia of philosophy, maintained by Stanford experts (Free)</li>
+    </ul>
+
+    <h2>Academic Papers &amp; Journals</h2>
+    <ul class="cat">
+      <li><a href="https://scholar.google.com/">Google Scholar</a> - Search engine indexing scholarly articles, theses, books, and patents across disciplines (Free: search free, some full texts paywalled)</li>
+      <li><a href="https://doaj.org/">DOAJ (Directory of Open Access Journals)</a> - Directory indexing thousands of peer-reviewed open-access journals in all disciplines (Free)</li>
+      <li><a href="https://core.ac.uk/">CORE</a> - Aggregates hundreds of millions of open-access research papers from repositories worldwide (Free)</li>
+      <li><a href="https://www.base-search.net/">BASE (Bielefeld Academic Search Engine)</a> - Indexes 300M+ academic documents; roughly 60% available as free full text (Free)</li>
+      <li><a href="https://openalex.org/">OpenAlex</a> - Open catalog of 250M+ scholarly works, authors, and institutions (Free)</li>
+      <li><a href="https://www.semanticscholar.org/">Semantic Scholar</a> - AI-powered academic search engine analyzing 200M+ papers and citations (Free)</li>
+      <li><a href="https://arxiv.org/">arXiv</a> - Preprint server for physics, math, computer science, and related fields (Free)</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/">PubMed Central</a> - NIH archive of full-text biomedical and life-sciences journal articles (Free)</li>
+      <li><a href="https://eric.ed.gov/">ERIC</a> - US Department of Education database of education research and literature (Free)</li>
+      <li><a href="https://www.ssrn.com/">SSRN</a> - Preprint network for social sciences, law, economics, and humanities research (Mixed: most papers free to download)</li>
+      <li><a href="https://www.jstor.org/">JSTOR</a> - Deep archive of scholarly journals, books, and primary sources (Mixed: institutional subscription, some open content)</li>
+      <li><a href="https://philpapers.org/">PhilPapers</a> - Comprehensive index of philosophy publications with extensive open-access links (Mixed: index free, some full texts paywalled)</li>
+      <li><a href="https://www.biorxiv.org/">bioRxiv</a> - Preprint server for biology and life-sciences research (Free)</li>
+      <li><a href="https://www.medrxiv.org/">medRxiv</a> - Preprint server for medicine and health-sciences research (Free)</li>
+      <li><a href="https://plos.org/">PLOS</a> - Open-access publisher of peer-reviewed journals including PLOS ONE (Free)</li>
+      <li><a href="https://ui.adsabs.harvard.edu/">NASA ADS (Astrophysics Data System)</a> - Searchable database of astronomy and physics publications, hosted by Harvard/Smithsonian (Free)</li>
+      <li><a href="https://www.researchgate.net/">ResearchGate</a> - Professional network where 25M+ researchers share and discover publications (Free: account required)</li>
+      <li><a href="https://www.academia.edu/">Academia.edu</a> - Platform for academics to share papers and follow research by topic (Mixed: free basic membership, paid Premium tier)</li>
+      <li><a href="https://www.ebsco.com/">EBSCO</a> - Research databases (EBSCOhost) covering journals, ebooks, and magazines for libraries (Mixed: paid for institutions, free through your library)</li>
+      <li><a href="https://www.proquest.com/">ProQuest</a> - Research platform for journals, dissertations, newspapers, and ebooks (Mixed: paid for institutions, free through your library)</li>
+    </ul>
+
+    <h2>Free Books, Textbooks &amp; Audio</h2>
+    <ul class="cat">
+      <li><a href="https://www.doabooks.org/">Directory of Open Access Books (DOAB)</a> - Discovery service for peer-reviewed academic books published under open-access licenses (Free)</li>
+      <li><a href="https://www.oapen.org/">OAPEN</a> - Library of 40,000+ peer-reviewed open-access academic books, mainly humanities and social sciences (Free)</li>
+      <li><a href="https://openstax.org/">OpenStax</a> - Free, peer-reviewed college textbooks from Rice University (Free)</li>
+      <li><a href="https://ocw.mit.edu/">MIT OpenCourseWare</a> - Course materials from 2,500+ MIT classes: lectures, notes, assignments, exams (Free)</li>
+      <li><a href="https://standardebooks.org/">Standard Ebooks</a> - Beautifully formatted, carefully proofread editions of public-domain classics (Free)</li>
+      <li><a href="https://librivox.org/">LibriVox</a> - Volunteer-recorded audiobooks of public-domain works; 20,000+ recordings (Free)</li>
+      <li><a href="https://www.openculture.com/">Open Culture</a> - Curated hub of free courses, movies, audiobooks, ebooks, and language lessons (Free)</li>
+    </ul>
+
+    <h2>Ohio &amp; Your Library Card</h2>
+    <ul class="cat">
+      <li><a href="https://ohiomemory.ohiohistory.org/">Ohio Memory</a> - 1.6M+ digitized Ohio photos, documents, and newspapers from 390+ institutions statewide (Free)</li>
+      <li><a href="https://www.ohiolink.edu/">OhioLINK</a> - Ohio's academic library consortium: shared catalog, e-journals, and Ohio theses and dissertations (Mixed: some collections public, borrowing needs member login)</li>
+      <li><a href="https://ohdbks.overdrive.com/">The Ohio Digital Library</a> - Borrow ebooks, audiobooks, and magazines from 179+ Ohio public libraries via OverDrive/Libby (Free with a member library card)</li>
+    </ul>
+
+    <h2>Local Libraries - Defiance &amp; Surrounding Counties</h2>
+    <h3>Defiance County</h3>
+    <ul class="cat">
+      <li><a href="https://defiancelibrary.org/">Defiance Public Library</a><br>320 Fort St, Defiance, OH 43512 &middot; (419) 782-1456</li>
+      <li><a href="https://defiancelibrary.org/">Sherwood Branch Library</a><br>117 N Harrison St, Sherwood, OH 43556 &middot; (419) 899-4343</li>
+      <li><a href="https://defiancelibrary.org/">Johnson Memorial Library</a><br>116 W High St, Hicksville, OH 43526 &middot; (419) 542-6200</li>
+    </ul>
+    <h3>Surrounding counties</h3>
+    <ul class="cat">
+      <li><a href="http://www.mywcpl.org/">Williams County Public Library (Bryan)</a><br>107 E High St, Bryan, OH 43506 &middot; (833) 633-7323</li>
+      <li><a href="https://www.wauseonlibrary.org/">Wauseon Public Library (Fulton County)</a><br>117 E Elm St, Wauseon, OH 43567 &middot; (419) 335-6626</li>
+      <li><a href="https://www.napoleon.lib.oh.us/">Napoleon Public Library (Henry County)</a><br>310 W Clinton St, Napoleon, OH 43545 &middot; (419) 592-2531</li>
+      <li><a href="http://www.mypccl.org/">Paulding County Carnegie Library</a><br>205 S Main St, Paulding, OH 45879 &middot; (419) 399-2032</li>
+      <li><a href="http://mypcdl.org/">Putnam County District Library (Ottawa)</a><br>136 Putnam Pkwy, Ottawa, OH 45875 &middot; (419) 523-3747</li>
+      <li><a href="https://brumbacklib.org/">Brumback Library (Van Wert)</a><br>215 W Main St, Van Wert, OH 45891 &middot; (419) 238-2168</li>
+      <li><a href="http://www.acpl.lib.in.us/">Allen County Public Library (Fort Wayne, IN)</a><br>900 Library Plz, Fort Wayne, IN 46802 &middot; (260) 421-1200</li>
+    </ul>
+
+    <h2>Go Deeper</h2>
+    <ul class="cat">
+      <li><a href="https://en.wikipedia.org/wiki/Digital_library">Digital library (Wikipedia)</a> - What a digital library is, and how the idea grew from the Memex to the web</li>
+      <li><a href="https://en.wikipedia.org/wiki/List_of_digital_library_projects">List of digital library projects (Wikipedia)</a> - The long census: hundreds more digital library projects worldwide</li>
+    </ul>
+
+    <p class="backlink" style="margin-top: 2rem;"><a href="LinkFromPortal.html">&larr; Back to Steve's Web Desk</a></p>
+  </div>
+  <a href="https://muse.ai" title="Muse"><img src="ai-footer.jpg" alt="Various friendly AI beings holding open doors along a path" style="display:block; width:100%; max-width:1200px; margin:1.5rem auto 0; border-radius:10px;"></a>
+</body>
+</html>
