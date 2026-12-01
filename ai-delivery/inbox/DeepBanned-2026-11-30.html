@@ -107,12 +107,13 @@
         
         .books-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
             margin-top: 30px;
         }
         
         .book-card {
+            position: relative;
             background: rgba(30, 30, 30, 0.7);
             border-radius: 12px;
             overflow: hidden;
@@ -130,12 +131,13 @@
         
         .book-number {
             position: absolute;
-            top: 15px;
-            left: 15px;
+            top: 10px;
+            right: 10px;
             background: #8e44ad;
             color: white;
-            width: 30px;
-            height: 30px;
+            width: 24px;
+            height: 24px;
+            font-size: 0.75rem;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -144,15 +146,7 @@
             box-shadow: 0 0 10px rgba(142, 68, 173, 0.5);
         }
         
-        .book-image {
-            height: 180px;
-            overflow: hidden;
-            position: relative;
-            background: #1a1a1a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+        .book-image { display: none; }
         
         .book-image i {
             font-size: 4rem;
@@ -161,26 +155,35 @@
         }
         
         .book-info {
-            padding: 20px;
+            padding: 12px 14px;
         }
         
         .book-info h3 {
-            font-size: 1.3rem;
-            margin-bottom: 8px;
+            font-size: 1.08rem;
+            padding-right: 1.6rem;
+            margin-bottom: 4px;
             color: #fff;
         }
         
         .book-info p {
             color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 15px;
-            font-size: 1rem;
+            margin-bottom: 6px;
+            line-height: 1.45;
+            font-size: 0.9rem;
+        }
+        
+        .book-info p:nth-of-type(2) {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
         
         .book-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
+            gap: 6px;
+            margin-top: 8px;
         }
         
         .book-link {
@@ -190,10 +193,10 @@
             background: #8e44ad;
             color: white;
             text-decoration: none;
-            padding: 8px 12px;
+            padding: 4px 10px;
             border-radius: 30px;
             transition: all 0.3s;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
         }
         
         .book-link:hover {
@@ -372,6 +375,7 @@
             <h2 style="font-size:2rem;margin-bottom:10px;">(47 banned books) — Download here:</h2>
             <p style="font-size:1.2rem;margin-bottom:15px;"><a href="BannedBooks-Gutenberg-47-2026-11-30.zip" style="color:#fff;font-weight:bold;text-decoration:underline;">BannedBooks-Gutenberg-47-2026-11-30.zip</a></p>
             <p style="max-width:900px;margin:0 auto;">Every book from this page that Project Gutenberg carries in a U.S. public-domain edition, downloaded from Project Gutenberg and zipped (plain text, Nov. 30, 2026). <strong>12 are in the Top 100 below, and 35 more banned books ride along in the zip's "Other Banned" folder</strong> — <em>Ulysses</em>, <em>The Great Gatsby</em>, <em>Adventures of Huckleberry Finn</em>, the <em>King James Bible</em>, <em>The Adventures of Tom Sawyer</em>, <em>The Call of the Wild</em>, <em>The Awakening</em>, <em>The Jungle</em>, <em>Sons and Lovers</em>, <em>Women in Love</em>, <em>Little Black Sambo</em>, and <em>Lady Chatterley's Lover</em> (Gutenberg #73144, public domain in the USA, added 2024). The other 88 of the Top 100 are still under copyright — no free text file exists for them. The rest of the Top 100 are still under copyright — their cards link to Amazon, and to Project Gutenberg Canada where a book is public domain in Canada (<em>1984</em>, <em>Animal Farm</em>).</p>
+            <p style="max-width:900px;margin:15px auto 0;">The books also travel by torrent. <a href="https://caeled.github.io/everyday-cool/projects/a-library/banned-torrents.json" style="color:#c39bd3;font-weight:bold;text-decoration:underline;">banned-torrents.json</a> lists <strong>808 public-domain banned books</strong> from the Internet Archive's own Banned Books collection (1930 and earlier), each with the Archive's own legal .torrent — a machine-readable catalogue, rebuilt by re-scanning the Archive. The .torrent files themselves are zipped here: <a href="https://caeled.github.io/everyday-cool/projects/a-library/IA-BannedBooks-Torrents-2026-11-30.zip" style="color:#c39bd3;font-weight:bold;text-decoration:underline;">IA-BannedBooks-Torrents-2026-11-30.zip</a>.</p>
         </div>
 
         
@@ -2423,6 +2427,19 @@
                     </a>
                 </div>
             </div>
+        </div>
+        
+                <div class="discussion">
+            <h2>More Doors</h2>
+            <p>The 47 books at the top came from one library. These are the other doors into the same stacks, all of them free:</p>
+            <ul>
+                <li><a href="https://gutenberg.ca/" target="_blank" rel="noopener" style="color:#c39bd3;">Project Gutenberg Canada</a> — the same library under Canadian copyright, which runs out sooner. <em>1984</em> and <em>Animal Farm</em> are public domain there and still locked in the U.S.; several cards above already point here.</li>
+                <li><a href="https://promo.net/pg/" target="_blank" rel="noopener" style="color:#c39bd3;">Project Gutenberg mirrors</a> — the old index of mirror sites, kept for some thirty years. When the main site is down or slow, a mirror carries the same books: the <a href="https://gutenberg.pglaf.org/" target="_blank" rel="noopener" style="color:#c39bd3;">PGLAF mirror</a> and the <a href="https://gutenberg.mirrorservice.org/" target="_blank" rel="noopener" style="color:#c39bd3;">UK Mirror Service</a> are two. Mirrors are how these books stayed alive.</li>
+                <li><a href="https://www.pgdp.net/" target="_blank" rel="noopener" style="color:#c39bd3;">Distributed Proofreaders</a> — the workshop behind Project Gutenberg, where volunteers proofread scanned pages one at a time until they are books again.</li>
+                <li><a href="https://www.hathitrust.org/" target="_blank" rel="noopener" style="color:#c39bd3;">HathiTrust</a> — the universities' own scan library. Public-domain volumes read in full; the rest lend by rule.</li>
+                <li><a href="https://archive.org/details/bannedbooks" target="_blank" rel="noopener" style="color:#c39bd3;">The Internet Archive's Banned Books collection</a> — thousands of scanned banned books, including the 808 public-domain ones in the torrent catalogue above. The Archive serves a legal .torrent for every item it holds.</li>
+            </ul>
+            <p>One list is never the whole library. Always examine the list, then go through another door and examine that one too.</p>
         </div>
         
         <footer>
