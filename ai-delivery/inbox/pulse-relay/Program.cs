@@ -45,8 +45,9 @@ internal static class Program
     {
         if (args.Length == 0)
         {
-            PrintUsage();
-            return 0;
+            // Double-clicked with no arguments: a console that prints help and
+            // vanishes reads as broken. Offer a menu instead and stay open.
+            return await RunMenu();
         }
 
         var opts = ParseOptions(args.Skip(1).ToArray());
@@ -388,6 +389,62 @@ internal static class Program
         if (v.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
             return Convert.ToByte(v[2..], 16);
         return byte.TryParse(v, out var b) ? b : fallback;
+    }
+
+    private static async Task<int> RunMenu()
+    {
+        while (true)
+        {
+            Console.Clear();
+            Console.WriteLine("PulseRelay");
+            Console.WriteLine();
+            Console.WriteLine("  1. Scan   — see Bluetooth devices and signal strength");
+            Console.WriteLine("  2. Pulse  — broadcast a one-way command");
+            Console.WriteLine("  3. Relay  — re-shout a controller's pulse (learns it first if needed)");
+            Console.WriteLine("  4. Quit");
+            Console.WriteLine();
+            Console.Write("Pick a number: ");
+            var pick = Console.ReadLine()?.Trim();
+
+            try
+            {
+                switch (pick)
+                {
+                    case "1":
+                        Console.WriteLine("Scanning for 2 minutes (Ctrl+C stops sooner).");
+                        await Task.Delay(1500);
+                        await RunScan(new Dictionary<string, string>
+                        {
+                            ["seconds"] = "120"
+                        });
+                        break;
+                    case "2":
+                        await RunPulse(new Dictionary<string, string>());
+                        break;
+                    case "3":
+                        var configPath = "relay.json";
+                        if (!File.Exists(configPath))
+                        {
+                            Console.WriteLine("No saved signature yet — learning it first.");
+                            await LearnSignature(configPath);
+                        }
+                        await RunRelay(new Dictionary<string, string>());
+                        break;
+                    case "4":
+                        return 0;
+                    default:
+                        continue;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error: {ex.Message}");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Press Enter to return to the menu.");
+            Console.ReadLine();
+        }
     }
 
     private static void PrintUsage()
