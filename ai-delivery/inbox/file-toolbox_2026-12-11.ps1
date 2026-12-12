@@ -1,6 +1,6 @@
 <#
     file-toolbox.ps1
-    One small window holding the three file tools:
+    One small window holding the four file tools:
 
       1. Convert OGG  - every .ogg / .oga in a folder becomes .mp3 or .m4a
                         (needs ffmpeg; originals never touched)
@@ -12,6 +12,10 @@
                         library-link-results.csv as it goes, so stopping
                         mid-run loses nothing. Skip / Max let you work in
                         chunks, same as the original script.
+      4. Build XSPF Playlist - writes a .xspf playlist of every audio file
+                        in a folder, relative locations and titles taken
+                        from the file names, ready for the Folder Player
+                        or VLC.
 
     Run it the same way as the other scripts:
         .\file-toolbox_2026-12-11.ps1
@@ -164,10 +168,58 @@ function Check-Links([string]$listFile, [int]$skip, [int]$max) {
     Log "Sort the CSV by the Result column: DEAD is the column that matters."
 }
 
+# ------------------------------------------------- tool 4: build XSPF playlist
+function Escape-Xml([string]$s) {
+    $s = $s -replace '&', '&amp;'
+    $s = $s -replace '<', '&lt;'
+    $s = $s -replace '>', '&gt;'
+    $s = $s -replace '"', '&quot;'
+    $s = $s -replace "'", '&apos;'
+    return $s
+}
+
+function Build-XspfPlaylist([string]$folder, [string]$name, [bool]$recurse) {
+    $audioExts = '.mp3', '.m4a', '.ogg', '.oga', '.flac', '.wav', '.aac', '.wma'
+    if ($recurse) {
+        $files = Get-ChildItem -Path $folder -File -Recurse | Where-Object { $_.Extension.ToLower() -in $audioExts }
+    } else {
+        $files = Get-ChildItem -Path $folder -File | Where-Object { $_.Extension.ToLower() -in $audioExts }
+    }
+    $files = @($files | Sort-Object FullName)
+    if (-not $files) { Log "No audio files found in $folder."; return }
+    if ($name.Trim() -eq '') { $name = Split-Path $folder -Leaf }
+    $outPath = Join-Path $folder ($name + '.xspf')
+    if (Test-Path $outPath) {
+        $answer = [System.Windows.Forms.MessageBox]::Show(
+            "$outPath already exists. Overwrite it?", 'Build Playlist', 'YesNo', 'Question')
+        if ($answer -ne 'Yes') { Log "Cancelled. Playlist not written."; return }
+    }
+    $base = $folder.TrimEnd('\')
+    $lines = @()
+    $lines += '<?xml version="1.0" encoding="UTF-8"?>'
+    $lines += '<playlist xmlns="http://xspf.org/ns/0/" version="1">'
+    $lines += '  <title>' + (Escape-Xml $name) + '</title>'
+    $lines += '  <trackList>'
+    foreach ($f in $files) {
+        $rel = $f.FullName.Substring($base.Length).TrimStart('\')
+        $loc = ($rel -split '\\' | ForEach-Object { [System.Uri]::EscapeDataString($_) }) -join '/'
+        $title = [System.IO.Path]::GetFileNameWithoutExtension($f.Name)
+        $lines += '    <track>'
+        $lines += '      <location>' + $loc + '</location>'
+        $lines += '      <title>' + (Escape-Xml $title) + '</title>'
+        $lines += '    </track>'
+        [System.Windows.Forms.Application]::DoEvents()
+    }
+    $lines += '  </trackList>'
+    $lines += '</playlist>'
+    Set-Content -Path $outPath -Value $lines -Encoding UTF8
+    Log "Playlist written: $outPath ($($files.Count) tracks, titled '$name')"
+}
+
 # ---------------------------------------------------------------- the form
 $form = New-Object System.Windows.Forms.Form
 $form.Text = 'File Toolbox'
-$form.Size = New-Object System.Drawing.Size(760, 700)
+$form.Size = New-Object System.Drawing.Size(760, 712)
 $form.StartPosition = 'CenterScreen'
 
 $lblFolder = New-Object System.Windows.Forms.Label
@@ -299,16 +351,46 @@ $btnLinks.Location = New-Object System.Drawing.Point(600, 55)
 $btnLinks.Size = New-Object System.Drawing.Size(104, 30)
 $grpLinks.Controls.Add($btnLinks)
 
+# --- playlist group
+$grpXspf = New-Object System.Windows.Forms.GroupBox
+$grpXspf.Text = '4. Build XSPF Playlist from the folder above (blank name = the folder name)'
+$grpXspf.Location = New-Object System.Drawing.Point(12, 302)
+$grpXspf.Size = New-Object System.Drawing.Size(720, 64)
+$form.Controls.Add($grpXspf)
+
+$lblXspfName = New-Object System.Windows.Forms.Label
+$lblXspfName.Text = 'Playlist name:'
+$lblXspfName.Location = New-Object System.Drawing.Point(14, 28)
+$lblXspfName.AutoSize = $true
+$grpXspf.Controls.Add($lblXspfName)
+
+$txtXspfName = New-Object System.Windows.Forms.TextBox
+$txtXspfName.Location = New-Object System.Drawing.Point(104, 25)
+$txtXspfName.Size = New-Object System.Drawing.Size(240, 23)
+$grpXspf.Controls.Add($txtXspfName)
+
+$chkXspfRecurse = New-Object System.Windows.Forms.CheckBox
+$chkXspfRecurse.Text = 'Include subfolders'
+$chkXspfRecurse.Location = New-Object System.Drawing.Point(360, 26)
+$chkXspfRecurse.AutoSize = $true
+$grpXspf.Controls.Add($chkXspfRecurse)
+
+$btnXspf = New-Object System.Windows.Forms.Button
+$btnXspf.Text = 'Build Playlist'
+$btnXspf.Location = New-Object System.Drawing.Point(600, 20)
+$btnXspf.Size = New-Object System.Drawing.Size(104, 30)
+$grpXspf.Controls.Add($btnXspf)
+
 # --- log
 $lblLog = New-Object System.Windows.Forms.Label
 $lblLog.Text = 'Log:'
-$lblLog.Location = New-Object System.Drawing.Point(12, 304)
+$lblLog.Location = New-Object System.Drawing.Point(12, 376)
 $lblLog.AutoSize = $true
 $form.Controls.Add($lblLog)
 
 $txtLog = New-Object System.Windows.Forms.TextBox
-$txtLog.Location = New-Object System.Drawing.Point(12, 326)
-$txtLog.Size = New-Object System.Drawing.Size(720, 290)
+$txtLog.Location = New-Object System.Drawing.Point(12, 398)
+$txtLog.Size = New-Object System.Drawing.Size(720, 232)
 $txtLog.Multiline = $true
 $txtLog.ReadOnly = $true
 $txtLog.ScrollBars = 'Vertical'
@@ -319,7 +401,7 @@ $script:LogBox = $txtLog
 
 $btnClear = New-Object System.Windows.Forms.Button
 $btnClear.Text = 'Clear Log'
-$btnClear.Location = New-Object System.Drawing.Point(648, 622)
+$btnClear.Location = New-Object System.Drawing.Point(648, 640)
 $btnClear.Size = New-Object System.Drawing.Size(84, 27)
 $btnClear.Anchor = 'Bottom, Right'
 $form.Controls.Add($btnClear)
@@ -346,6 +428,10 @@ $btnStrip.Add_Click({
 $btnLinks.Add_Click({
     Log "--- Link check on $($txtList.Text) ---"
     Check-Links $txtList.Text ([int]$numSkip.Value) ([int]$numMax.Value)
+})
+$btnXspf.Add_Click({
+    Log "--- Build XSPF playlist in $($txtFolder.Text) ---"
+    Build-XspfPlaylist $txtFolder.Text $txtXspfName.Text $chkXspfRecurse.Checked
 })
 $btnClear.Add_Click({ $txtLog.Clear() })
 
