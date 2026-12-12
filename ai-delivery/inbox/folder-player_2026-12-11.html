@@ -61,7 +61,7 @@
       }
       .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 40px; }
 
-      /* ---------- Deck ---------- */
+      /* ---------- Deck A ---------- */
       .deck {
         background: var(--deck);
         color: var(--deck-ink);
@@ -70,13 +70,22 @@
         box-shadow: var(--shadow);
       }
       .deck-top { display: flex; gap: 18px; align-items: flex-start; }
-      .eq {
-        flex: 0 0 auto; width: 54px; height: 54px; border-radius: 12px;
+      .art-wrap {
+        flex: 0 0 auto; width: 118px; height: 118px; border-radius: 14px;
         background: #101315; border: 1px solid var(--deck-line);
-        display: flex; align-items: flex-end; justify-content: center; gap: 4px;
-        padding: 12px 10px;
+        overflow: hidden; position: relative;
+        display: flex; align-items: center; justify-content: center;
       }
-      .eq span { width: 6px; background: var(--amber); border-radius: 2px 2px 0 0; height: 30%; }
+      .art-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .art-ph { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--deck-muted); padding: 10px; text-align: center; }
+      .art-ph svg { width: 30px; height: 30px; fill: var(--deck-muted); }
+      .art-ph span { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+      .eq {
+        position: absolute; left: 8px; bottom: 8px;
+        display: flex; align-items: flex-end; gap: 3px; height: 18px;
+        background: rgba(0,0,0,.45); border-radius: 6px; padding: 3px 5px;
+      }
+      .eq span { width: 4px; background: var(--amber); border-radius: 2px 2px 0 0; height: 30%; }
       .deck.playing .eq span { animation: bounce 0.9s ease-in-out infinite alternate; }
       .deck.playing .eq span:nth-child(2) { animation-duration: 0.7s; animation-delay: .12s; }
       .deck.playing .eq span:nth-child(3) { animation-duration: 1.1s; animation-delay: .05s; }
@@ -100,6 +109,17 @@
         color: var(--deck-muted); font-size: 14px; margin-top: 3px;
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
+      .np-tags {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px 16px;
+        margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--deck-line);
+      }
+      .np-tags div { min-width: 0; }
+      .np-tags dt {
+        font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10px; letter-spacing: .1em;
+        text-transform: uppercase; color: var(--deck-muted); margin: 0;
+      }
+      .np-tags dd { margin: 1px 0 0; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .np-note { margin: 8px 0 0; font-size: 12px; color: var(--deck-muted); }
       .seek { margin-top: 18px; }
       .seek input[type="range"] { width: 100%; }
       .times {
@@ -116,7 +136,11 @@
       input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--deck-line); }
       input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--amber); border: none; }
       .playlist-body input[type="range"]::-webkit-slider-runnable-track,
-      .loadbar input[type="range"]::-webkit-slider-runnable-track { background: var(--line); }
+      .loadbar input[type="range"]::-webkit-slider-runnable-track,
+      .deckb input[type="range"]::-webkit-slider-runnable-track { background: var(--line); }
+      .deckb input[type="range"]::-webkit-slider-thumb { background: var(--accent); }
+      .deckb input[type="range"]::-moz-range-thumb { background: var(--accent); }
+      .deckb input[type="range"]::-moz-range-track { background: var(--line); }
 
       .transport { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
       .tbtn {
@@ -126,7 +150,7 @@
         font: inherit; font-size: 14px; cursor: pointer;
       }
       .tbtn:hover { border-color: var(--amber); }
-      .tbtn:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+      .tbtn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
       .tbtn svg { width: 20px; height: 20px; fill: currentColor; flex: 0 0 auto; }
       .tbtn.main { background: var(--amber); border-color: var(--amber); color: #221503; width: 60px; height: 60px; }
       .tbtn.main svg { width: 26px; height: 26px; }
@@ -135,17 +159,66 @@
       .vol { display: flex; align-items: center; gap: 8px; margin-left: auto; }
       .vol svg { width: 18px; height: 18px; fill: var(--deck-muted); flex: 0 0 auto; }
       .vol input[type="range"] { width: 110px; }
+      .fade-row {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--deck-line);
+        font-size: 13px; color: var(--deck-muted);
+      }
+      .fade-row label { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+      .fade-row input[type="range"] { width: 150px; }
+      .fade-row .fade-val { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--deck-ink); min-width: 44px; }
+      .fade-row .fade-hint { font-size: 12px; }
       .deck .status {
         margin-top: 12px; font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
         font-size: 12px; color: var(--deck-muted); min-height: 1.2em;
       }
       .deck .status.warn { color: var(--amber); }
 
-      /* ---------- Load bar ---------- */
-      .loadbar {
-        display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-        margin-top: 18px;
+      /* ---------- Deck B ---------- */
+      .deckb {
+        margin-top: 18px; background: var(--panel); border: 1px solid var(--line);
+        border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow);
       }
+      .deckb-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .deckb-head h2 {
+        font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif; font-weight: 600; font-size: 21px; margin: 0;
+      }
+      .deckb-head .b-label {
+        font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+        color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 2px 8px;
+      }
+      .deckb-head .b-hint { color: var(--muted); font-size: 12.5px; }
+      .deckb-body { display: flex; gap: 14px; margin-top: 12px; align-items: flex-start; }
+      .b-art { flex: 0 0 auto; width: 72px; height: 72px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+      .b-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .b-art svg { width: 24px; height: 24px; fill: var(--faint); }
+      .b-info { flex: 1 1 auto; min-width: 0; }
+      .b-info .b-title { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .b-info .b-sub { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .b-info .b-note { color: var(--muted); font-size: 12px; margin-top: 2px; }
+      .deckb .seek { margin-top: 10px; }
+      .deckb .times { color: var(--muted); }
+      .b-transport { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+      .bbtn {
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 999px; min-width: 48px; height: 44px; padding: 0 14px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 14px; cursor: pointer;
+      }
+      .bbtn svg { width: 18px; height: 18px; fill: currentColor; }
+      .bbtn.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+      .bbtn:disabled { opacity: .45; cursor: default; }
+      .b-vol { display: flex; align-items: center; gap: 8px; }
+      .b-vol input[type="range"] { width: 100px; }
+      .b-out { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+      .b-out label { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+      .b-out select {
+        font: inherit; font-size: 13.5px; color: var(--ink); background: var(--panel-2);
+        border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; max-width: 100%;
+      }
+      .b-status { margin: 10px 0 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); min-height: 1.2em; }
+
+      /* ---------- Load bar ---------- */
+      .loadbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
       .lbtn {
         appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
         border-radius: 10px; min-height: 44px; padding: 8px 16px; font: inherit; font-size: 15px;
@@ -154,7 +227,6 @@
       .lbtn svg { width: 18px; height: 18px; fill: currentColor; }
       .lbtn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
       .lbtn:hover { filter: brightness(1.05); }
-      .lbtn.ghost { background: transparent; }
       .drop-hint { color: var(--muted); font-size: 13.5px; margin: 10px 2px 0; }
       .drop-hint code { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
 
@@ -181,12 +253,13 @@
       .clear-btn:hover { color: var(--bad); }
       ol.tracks { list-style: none; margin: 0; padding: 0; }
       li.track {
-        display: grid; grid-template-columns: 34px 1fr auto auto; align-items: center; gap: 10px;
-        padding: 10px 14px 10px 18px; border-bottom: 1px solid var(--line); cursor: pointer;
+        display: grid; grid-template-columns: 34px 1fr auto auto auto; align-items: center; gap: 8px;
+        padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--line); cursor: pointer;
       }
       li.track:last-child { border-bottom: none; }
       li.track:hover { background: var(--panel-2); }
       li.track.active { background: var(--accent-soft); }
+      li.track.cued { box-shadow: inset 3px 0 0 var(--accent); }
       li.track .num {
         font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; font-size: 12.5px; color: var(--faint);
         text-align: right;
@@ -202,6 +275,13 @@
         color: var(--bad); border: 1px solid currentColor; border-radius: 999px; padding: 2px 8px;
         text-transform: uppercase; white-space: nowrap;
       }
+      li.track .cue-btn {
+        appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+        border-radius: 999px; padding: 4px 10px; min-height: 32px; cursor: pointer;
+        font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .04em; white-space: nowrap;
+      }
+      li.track .cue-btn:hover { color: var(--accent); border-color: var(--accent); }
+      li.track.cued .cue-btn { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
       li.track .rm {
         appearance: none; border: none; background: none; color: var(--faint); cursor: pointer;
         width: 36px; height: 36px; border-radius: 8px; font-size: 17px; line-height: 1;
@@ -227,25 +307,45 @@
 
       @media (max-width: 560px) {
         .deck { padding: 18px 16px 14px; }
+        .art-wrap { width: 84px; height: 84px; }
         .vol { margin-left: 0; width: 100%; }
         .vol input[type="range"] { flex: 1 1 auto; width: auto; }
-        li.track { grid-template-columns: 26px 1fr auto; }
+        .fade-row input[type="range"] { flex: 1 1 auto; width: auto; }
+        li.track { grid-template-columns: 26px 1fr auto auto; }
         li.track .dur { display: none; }
+        .b-vol { width: 100%; }
+        .b-vol input[type="range"] { flex: 1 1 auto; width: auto; }
       }
     </style>
   </head>
   <body>
     <div class="wrap">
-      <!-- Player deck -->
-      <section class="deck" id="deck" aria-label="Player">
+      <!-- Deck A -->
+      <section class="deck" id="deck" aria-label="Player — Deck A">
         <div class="deck-top">
-          <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="art-wrap">
+            <img id="npArt" alt="Album art for the current track" style="display:none" />
+            <div class="art-ph" id="npArtPh">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5a3.5 3.5 0 1 1-2-3.16V7L11 8.8V18a3.5 3.5 0 1 1-2-3.16z"/></svg>
+              <span>No art</span>
+            </div>
+            <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          </div>
           <div class="now">
-            <div class="label">Now playing</div>
+            <div class="label">Now playing · Deck A</div>
             <p class="title" id="npTitle">Nothing loaded</p>
             <p class="sub" id="npSub">Open a folder, add files, or load a playlist to begin.</p>
           </div>
         </div>
+
+        <dl class="np-tags" aria-label="Embedded tags">
+          <div><dt>Title</dt><dd id="tagTitle">—</dd></div>
+          <div><dt>Artist</dt><dd id="tagArtist">—</dd></div>
+          <div><dt>Album</dt><dd id="tagAlbum">—</dd></div>
+          <div><dt>Year</dt><dd id="tagYear">—</dd></div>
+          <div><dt>Track</dt><dd id="tagTrack">—</dd></div>
+        </dl>
+        <p class="np-note" id="npMetaNote"></p>
 
         <div class="seek">
           <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek" />
@@ -272,6 +372,14 @@
             <input type="range" id="vol" min="0" max="100" value="90" aria-label="Volume" />
           </div>
         </div>
+
+        <div class="fade-row">
+          <label for="fadeRange">Crossfade</label>
+          <input type="range" id="fadeRange" min="0" max="10" step="0.5" value="4" aria-label="Crossfade duration in seconds" />
+          <span class="fade-val" id="fadeVal">4.0s</span>
+          <span class="fade-hint">Blends the end of one track into the next — on auto-advance and on skip. 0 = hard cut.</span>
+        </div>
+
         <p class="status" id="status" role="status"></p>
       </section>
 
@@ -291,6 +399,48 @@
         </button>
       </div>
       <p class="drop-hint">Or drag and drop a folder, audio files, or an <code>.xspf</code> playlist anywhere on this page. Files play from your computer — nothing is uploaded. Playlist entries whose files sit in the folder beside this page play straight away — whether the entry names the file plainly or points at it with a full file:// path into that same folder. Entries that point at absolute paths elsewhere on this machine match by name once you open the folder they live in.</p>
+
+      <!-- Deck B / Cue deck -->
+      <section class="deckb" id="deckBPanel" aria-label="Deck B — cue deck">
+        <div class="deckb-head">
+          <h2>Cue deck</h2>
+          <span class="b-label">Deck B</span>
+          <span class="b-hint">Load any playlist track here with its “Cue B” button, preview it, then crossfade to it.</span>
+        </div>
+        <div class="deckb-body">
+          <div class="b-art">
+            <img id="bArt" alt="Album art for the cued track" style="display:none" />
+            <svg id="bArtPh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5a3.5 3.5 0 1 1-2-3.16V7L11 8.8V18a3.5 3.5 0 1 1-2-3.16z"/></svg>
+          </div>
+          <div class="b-info">
+            <div class="b-title" id="bTitle">Nothing cued</div>
+            <div class="b-sub" id="bSub">Use “Cue B” on any track in the playlist below.</div>
+            <div class="b-note" id="bNote"></div>
+          </div>
+        </div>
+        <div class="seek">
+          <input type="range" id="seekB" min="0" max="1000" value="0" step="1" aria-label="Deck B seek" />
+          <div class="times"><span id="tCurB">0:00</span><span id="tDurB">0:00</span></div>
+        </div>
+        <div class="b-transport">
+          <button class="bbtn" id="btnPlayB" aria-label="Play or pause Deck B" title="Play / pause Deck B">
+            <svg id="icoPlayB" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <svg id="icoPauseB" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <button class="bbtn" id="btnRestartB" title="Back to the cue point (start)">Cue point</button>
+          <div class="b-vol">
+            <span style="font-size:12px;color:var(--muted)">Vol</span>
+            <input type="range" id="volB" min="0" max="100" value="90" aria-label="Deck B volume" />
+          </div>
+          <button class="bbtn main" id="btnFadeToB" disabled>Crossfade to Deck B</button>
+        </div>
+        <div class="b-out">
+          <label for="sinkSelect">Deck B output</label>
+          <select id="sinkSelect" disabled><option value="">Default output</option></select>
+          <span id="sinkNote">Checking what this browser allows…</span>
+        </div>
+        <p class="b-status" id="statusB" role="status"></p>
+      </section>
 
       <!-- Playlist -->
       <section class="playlist" aria-label="Playlist">
@@ -317,20 +467,37 @@
     <input type="file" id="pickFolder" webkitdirectory directory multiple hidden />
     <input type="file" id="pickFiles" accept=".mp3,.m4a,.xspf,audio/mpeg,audio/mp4,audio/x-m4a" multiple hidden />
     <input type="file" id="pickXspf" accept=".xspf,application/xspf+xml,text/xml" hidden />
-    <audio id="audio" preload="metadata"></audio>
+    <audio id="audioA1" preload="metadata"></audio>
+    <audio id="audioA2" preload="metadata"></audio>
+    <audio id="audioB" preload="metadata"></audio>
 
     <script>
       (function () {
         'use strict';
 
-        var audio = document.getElementById('audio');
+        var audioEls = [document.getElementById('audioA1'), document.getElementById('audioA2')];
+        var audioB = document.getElementById('audioB');
+        var activeDeck = 0;
+        function curAudio() { return audioEls[activeDeck]; }
+        function otherAudio() { return audioEls[1 - activeDeck]; }
+
         var deck = document.getElementById('deck');
         var npTitle = document.getElementById('npTitle');
         var npSub = document.getElementById('npSub');
+        var npArt = document.getElementById('npArt');
+        var npArtPh = document.getElementById('npArtPh');
+        var npMetaNote = document.getElementById('npMetaNote');
+        var tagTitle = document.getElementById('tagTitle');
+        var tagArtist = document.getElementById('tagArtist');
+        var tagAlbum = document.getElementById('tagAlbum');
+        var tagYear = document.getElementById('tagYear');
+        var tagTrack = document.getElementById('tagTrack');
         var seek = document.getElementById('seek');
         var tCur = document.getElementById('tCur');
         var tDur = document.getElementById('tDur');
         var vol = document.getElementById('vol');
+        var fadeRange = document.getElementById('fadeRange');
+        var fadeVal = document.getElementById('fadeVal');
         var statusEl = document.getElementById('status');
         var tracksEl = document.getElementById('tracks');
         var emptyEl = document.getElementById('emptyState');
@@ -343,22 +510,46 @@
         var btnRepeat = document.getElementById('btnRepeat');
         var dropover = document.getElementById('dropover');
 
+        // Deck B elements
+        var bTitle = document.getElementById('bTitle');
+        var bSub = document.getElementById('bSub');
+        var bNote = document.getElementById('bNote');
+        var bArt = document.getElementById('bArt');
+        var bArtPh = document.getElementById('bArtPh');
+        var seekB = document.getElementById('seekB');
+        var tCurB = document.getElementById('tCurB');
+        var tDurB = document.getElementById('tDurB');
+        var volB = document.getElementById('volB');
+        var btnPlayB = document.getElementById('btnPlayB');
+        var icoPlayB = document.getElementById('icoPlayB');
+        var icoPauseB = document.getElementById('icoPauseB');
+        var btnFadeToB = document.getElementById('btnFadeToB');
+        var statusB = document.getElementById('statusB');
+        var sinkSelect = document.getElementById('sinkSelect');
+        var sinkNote = document.getElementById('sinkNote');
+
         var AUDIO_EXT = /\.(mp3|m4a)$/i;
         var uid = 0;
 
         var state = {
-          tracks: [],        // {id,title,artist,album,src,file,objectUrl,duration,status,wanted}
+          tracks: [],
           index: -1,
           shuffle: false,
-          repeat: 'off',     // off | all | one
+          repeat: 'off',
           seeking: false,
           errStreak: 0,
-          lastVol: 0.9
+          lastVol: 0.9,
+          muted: false,
+          crossfadeSec: 4,
+          fading: false,
+          autoFadeDone: false
         };
+        var masterVol = 0.9;
 
-        // Library of files the page has been shown, for matching playlist entries.
-        var byPath = new Map();  // normalized relative path -> File
-        var byName = new Map();  // lowercase basename -> File
+        var bState = { index: -1, seeking: false, lastVol: 0.9 };
+
+        var byPath = new Map();
+        var byName = new Map();
 
         /* ---------------- helpers ---------------- */
 
@@ -380,14 +571,6 @@
         function decodeName(s) {
           try { return decodeURIComponent(s); } catch (e) { return String(s || ''); }
         }
-        // Turn an XSPF location into a URL the audio element can load straight
-        // from the page's own folder. Returns null for locations that cannot be
-        // played directly (absolute paths pointing outside this page's folder
-        // — those still match by name once their folder is opened).
-        // An absolute location whose directory IS this page's folder (or a
-        // subfolder of it) is converted to the corresponding relative source
-        // and plays directly, exactly like a relative location; only an
-        // actual load error from the audio element may demote it later.
         function canonicalPath(s) {
           var v = String(s || '').replace(/\\/g, '/');
           var m = /^file:\/\/([^/]*)\/(.*)$/i.exec(v);
@@ -398,9 +581,6 @@
           } else if (/^file:\//i.test(v)) {
             v = v.replace(/^file:\/*/i, '');
           }
-          // "/J:/Christmas/" and "J:/Christmas/" are the same folder, and a
-          // lone leading slash (POSIX absolute path) names the same place
-          // as the page folder's own path, which lost its slash above.
           v = v.replace(/^\/(?!\/)/, '');
           return v;
         }
@@ -413,10 +593,6 @@
           cachedPageDirCanon = canonicalPath(decodeName(dir));
           return cachedPageDirCanon;
         }
-        // If absCanon (a decoded, canonical absolute path) lives in the
-        // page's folder or a subfolder of it, return the path relative to
-        // the page's folder, percent-encoded segment by segment so it can
-        // be used directly as an audio source. Otherwise return null.
         function relativeFromPageFolder(absCanon) {
           var pageDir = pageFolderCanon();
           if (!pageDir) return null;
@@ -436,35 +612,28 @@
             var host = m[1];
             var rest = m[2];
             if (!host || /^localhost$/i.test(host)) {
-              // file:///J:/Christmas/song.m4a style: an absolute path on
-              // this machine. If it points into the folder this page sits
-              // in (or a subfolder), play it via the relative source.
               if (/^[a-zA-Z]:\//.test(rest) || /^\//.test(rest)) {
                 return relativeFromPageFolder(canonicalPath(decodeName(loc)));
               }
-              // A relative path that happened to be written as a file URL.
               return rest;
             }
-            // Network share: same-folder check first, else let the browser try it.
             var relShare = relativeFromPageFolder(canonicalPath(decodeName(loc)));
             if (relShare) return relShare;
             return 'file://' + host + '/' + rest;
           }
           if (/^file:\//i.test(loc)) {
-            // file:/J:/... or file:J:/... single-slash variants.
             return relativeFromPageFolder(canonicalPath(decodeName(loc)));
           }
           if (/^[a-zA-Z]:[\\/]/.test(loc) || loc.charAt(0) === '/' || loc.indexOf('\\\\') === 0) {
-            // Plain absolute path on this machine (J:\Christmas\... etc.):
-            // same rule — inside this page's folder it plays directly.
             return relativeFromPageFolder(canonicalPath(decodeName(loc)));
           }
-          return loc; // relative filename/path — resolves against the page's folder
+          return loc;
         }
         function setStatus(msg, warn) {
           statusEl.textContent = msg || '';
           statusEl.className = 'status' + (warn ? ' warn' : '');
         }
+        function setStatusB(msg) { statusB.textContent = msg || ''; }
         function els(parent, name) {
           var out = [];
           var a = parent.getElementsByTagName(name);
@@ -480,6 +649,243 @@
           return list.length ? (list[0].textContent || '').trim() : '';
         }
 
+        /* ---------------- embedded metadata parser (no network, no library) ---------------- */
+
+        function latin1(bytes, start, end) {
+          var s = '';
+          for (var i = start; i < end; i++) s += String.fromCharCode(bytes[i]);
+          return s;
+        }
+        function decodeTextBytes(bytes, enc) {
+          // bytes: Uint8Array without the encoding byte
+          try {
+            if (enc === 3) return new TextDecoder('utf-8').decode(bytes).replace(/\0+$/, '');
+            if (enc === 1) {
+              if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) return new TextDecoder('utf-16le').decode(bytes.subarray(2)).replace(/\0+$/, '');
+              if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF) return new TextDecoder('utf-16be').decode(bytes.subarray(2)).replace(/\0+$/, '');
+              return new TextDecoder('utf-16le').decode(bytes).replace(/\0+$/, '');
+            }
+            if (enc === 2) return new TextDecoder('utf-16be').decode(bytes).replace(/\0+$/, '');
+            return new TextDecoder('iso-8859-1').decode(bytes).replace(/\0+$/, '');
+          } catch (e) {
+            return latin1(bytes, 0, bytes.length).replace(/\0+$/, '');
+          }
+        }
+        function synchsafe(b, o) {
+          return ((b[o] & 0x7f) << 21) | ((b[o + 1] & 0x7f) << 14) | ((b[o + 2] & 0x7f) << 7) | (b[o + 3] & 0x7f);
+        }
+
+        function parseID3(buf) {
+          var tags = {};
+          var bytes = new Uint8Array(buf);
+          if (bytes.length < 10 || latin1(bytes, 0, 3) !== 'ID3') return tags;
+          var major = bytes[3];
+          var flags = bytes[5];
+          var tagSize = synchsafe(bytes, 6);
+          var end = Math.min(10 + tagSize, bytes.length);
+          var off = 10;
+          if (major === 3 && (flags & 0x40)) {
+            if (off + 4 <= end) {
+              var ext = (bytes[off] << 24) | (bytes[off + 1] << 16) | (bytes[off + 2] << 8) | bytes[off + 3];
+              off += 4 + ext;
+            }
+          } else if (major === 4 && (flags & 0x40)) {
+            if (off + 4 <= end) off += synchsafe(bytes, off);
+          }
+          if (major === 2) {
+            while (off + 6 <= end) {
+              var id2 = latin1(bytes, off, off + 3);
+              if (!/^[A-Z0-9]{3}$/.test(id2)) break;
+              var sz2 = (bytes[off + 3] << 16) | (bytes[off + 4] << 8) | bytes[off + 5];
+              var data2 = bytes.subarray(off + 6, off + 6 + sz2);
+              applyFrame(tags, id2, data2, 2);
+              off += 6 + sz2;
+              if (sz2 === 0) break;
+            }
+            return tags;
+          }
+          while (off + 10 <= end) {
+            var id = latin1(bytes, off, off + 4);
+            if (!/^[A-Z0-9]{4}$/.test(id)) break;
+            var sz;
+            if (major === 4) sz = synchsafe(bytes, off + 4);
+            else sz = ((bytes[off + 4] << 24) | (bytes[off + 5] << 16) | (bytes[off + 6] << 8) | bytes[off + 7]) >>> 0;
+            if (sz < 0 || off + 10 + sz > bytes.length + 10) break;
+            var data = bytes.subarray(off + 10, Math.min(off + 10 + sz, end));
+            applyFrame(tags, id, data, major);
+            off += 10 + sz;
+            if (sz === 0) break;
+          }
+          return tags;
+        }
+        function applyFrame(tags, id, data, major) {
+          if (!data || !data.length) return;
+          var isPic2 = major === 2 && id === 'PIC';
+          if (major === 2) {
+            id = { TT2: 'TIT2', TP1: 'TPE1', TAL: 'TALB', TYE: 'TYER', TRK: 'TRCK', PIC: 'APIC' }[id] || id;
+          }
+          var textIds = { TIT2: 'title', TPE1: 'artist', TALB: 'album', TYER: 'year', TDRC: 'year', TRCK: 'track', TPE2: 'albumArtist' };
+          if (id === 'APIC') {
+            try {
+              var enc = data[0];
+              var pos;
+              var mime = '';
+              if (isPic2) {
+                mime = 'image/' + latin1(data, 1, 4).toLowerCase().replace('jpg', 'jpeg');
+                pos = 5; // enc(1) + format(3) + pic type(1)
+              } else {
+                var mimeEnd = data.indexOf(0, 1);
+                if (mimeEnd < 0) return;
+                mime = latin1(data, 1, mimeEnd) || 'image/jpeg';
+                pos = mimeEnd + 2; // skip mime null + picture type byte
+              }
+              if (enc === 1 || enc === 2) {
+                // description: double-byte null terminator
+                var j = pos;
+                while (j + 1 < data.length && !(data[j] === 0 && data[j + 1] === 0)) j += 2;
+                pos = j + 2;
+              } else {
+                var k = data.indexOf(0, pos);
+                if (k < 0) return;
+                pos = k + 1;
+              }
+              if (pos >= data.length) return;
+              var imgBytes = data.subarray(pos);
+              if (mime === 'image/jpg') mime = 'image/jpeg';
+              tags.artBlob = new Blob([imgBytes], { type: mime });
+            } catch (e) { /* art is best-effort */ }
+            return;
+          }
+          var key = textIds[id];
+          if (key) {
+            var enc2 = data[0];
+            var txt = decodeTextBytes(data.subarray(1), enc2).trim();
+            if (txt) {
+              if (key === 'year') txt = (txt.match(/\d{4}/) || [txt])[0];
+              if (!tags[key]) tags[key] = txt;
+            }
+          }
+        }
+
+        function readBoxes(u8, dv, start, end) {
+          var out = [];
+          var off = start;
+          while (off + 8 <= end) {
+            var size = dv.getUint32(off);
+            var type = latin1(u8, off + 4, off + 8);
+            var header = 8;
+            if (size === 1) {
+              // 64-bit size (rare in audio files) — read low 32 bits
+              size = dv.getUint32(off + 12);
+              header = 16;
+            } else if (size === 0) {
+              size = end - off;
+            }
+            if (size < header || off + size > end + 8) break;
+            out.push({ type: type, start: off, contentStart: off + header, end: Math.min(off + size, end), size: size });
+            off += size;
+            if (size === 0) break;
+          }
+          return out;
+        }
+        function findBox(list, type) {
+          for (var i = 0; i < list.length; i++) if (list[i].type === type) return list[i];
+          return null;
+        }
+        function parseMP4(buf) {
+          var tags = {};
+          var u8 = new Uint8Array(buf);
+          var dv = new DataView(buf);
+          try {
+            var top = readBoxes(u8, dv, 0, u8.length);
+            var moov = findBox(top, 'moov');
+            if (!moov) return tags;
+            var moovBoxes = readBoxes(u8, dv, moov.contentStart, moov.end);
+            var udta = findBox(moovBoxes, 'udta');
+            var meta = null;
+            if (udta) meta = findBox(readBoxes(u8, dv, udta.contentStart, udta.end), 'meta');
+            if (!meta) meta = findBox(moovBoxes, 'meta');
+            if (!meta) return tags;
+            var metaBoxes = readBoxes(u8, dv, meta.contentStart + 4, meta.end); // meta is a full box
+            var ilst = findBox(metaBoxes, 'ilst');
+            if (!ilst) return tags;
+            var items = readBoxes(u8, dv, ilst.contentStart, ilst.end);
+            items.forEach(function (item) {
+              var subs = readBoxes(u8, dv, item.contentStart, item.end);
+              var dataBox = findBox(subs, 'data');
+              if (!dataBox || dataBox.contentStart + 8 > dataBox.end) return;
+              var dataType = dv.getUint32(dataBox.contentStart);
+              var payloadStart = dataBox.contentStart + 8;
+              var payload = u8.subarray(payloadStart, dataBox.end);
+              var t = item.type;
+              if (t === 'covr') {
+                var mime2 = dataType === 14 ? 'image/png' : 'image/jpeg';
+                if (payload.length >= 4 && payload[0] === 0x89 && payload[1] === 0x50) mime2 = 'image/png';
+                if (payload.length) tags.artBlob = new Blob([payload], { type: mime2 });
+              } else if (t === 'trkn') {
+                if (payload.length >= 6) {
+                  var num = dv.getUint16(payloadStart + 2);
+                  var tot = dv.getUint16(payloadStart + 4);
+                  if (num) tags.track = tot ? num + ' / ' + tot : String(num);
+                }
+              } else {
+                var text = '';
+                try { text = new TextDecoder('utf-8').decode(payload).replace(/\0+$/, '').trim(); } catch (e) { text = latin1(payload, 0, payload.length).trim(); }
+                if (!text) return;
+                if (t === '\u00A9nam') tags.title = text;
+                else if (t === '\u00A9ART' || t === 'aART') { if (!tags.artist) tags.artist = text; }
+                else if (t === '\u00A9alb') tags.album = text;
+                else if (t === '\u00A9day') tags.year = (text.match(/\d{4}/) || [text])[0];
+              }
+            });
+          } catch (e) { /* tags are best-effort */ }
+          return tags;
+        }
+
+        function readTags(file) {
+          var name = (file.name || '').toLowerCase();
+          if (/\.m4a$/.test(name)) {
+            return file.arrayBuffer().then(function (buf) { return parseMP4(buf); }).catch(function () { return {}; });
+          }
+          // MP3: read the header first, then only the tag region.
+          return file.slice(0, 10).arrayBuffer().then(function (head) {
+            var hb = new Uint8Array(head);
+            if (hb.length < 10 || latin1(hb, 0, 3) !== 'ID3') return {};
+            var size = synchsafe(hb, 6);
+            return file.slice(0, 10 + size).arrayBuffer().then(function (buf) { return parseID3(buf); });
+          }).catch(function () { return {}; });
+        }
+
+        function ensureMetadata(track) {
+          if (!track || !track.file) return Promise.resolve(track);
+          if (track.tagsLoaded) return Promise.resolve(track);
+          if (track._metaPromise) return track._metaPromise;
+          track._metaPromise = readTags(track.file).then(function (tags) {
+            track.tags = tags || {};
+            if (track.tags.artBlob) {
+              if (track.artUrl) URL.revokeObjectURL(track.artUrl);
+              track.artUrl = URL.createObjectURL(track.tags.artBlob);
+            }
+            track.tagsLoaded = true;
+            if (state.tracks[state.index] === track) { updateDeck(); updateMediaSession(track); }
+            if (bState.index >= 0 && state.tracks[bState.index] === track) updateDeckB();
+            renderList();
+            return track;
+          }).catch(function () {
+            track.tags = {}; track.tagsLoaded = true;
+            if (state.tracks[state.index] === track) updateDeck();
+            return track;
+          });
+          return track._metaPromise;
+        }
+        function tagVal(track, key) {
+          if (track && track.tags && track.tags[key]) return track.tags[key];
+          return '';
+        }
+        function displayTitle(track) { return tagVal(track, 'title') || (track ? track.title : ''); }
+        function displayArtist(track) { return tagVal(track, 'artist') || (track ? track.artist : ''); }
+        function displayAlbum(track) { return tagVal(track, 'album') || (track ? track.album : ''); }
+
         /* ---------------- library ---------------- */
 
         function registerFile(file, relPath) {
@@ -488,11 +894,9 @@
           var bn = baseName(rel);
           if (!byName.has(bn)) byName.set(bn, file);
         }
-
         function findFileFor(locationPath) {
           var p = normPath(locationPath);
           if (byPath.has(p)) return byPath.get(p);
-          // suffix match: playlist says "music/song.mp3", folder gave "album/music/song.mp3" (or the reverse)
           var found = null;
           byPath.forEach(function (file, key) {
             if (found) return;
@@ -505,15 +909,19 @@
 
         /* ---------------- tracks ---------------- */
 
+        function newTrackFields() {
+          return { tags: null, tagsLoaded: false, artUrl: null, _metaPromise: null };
+        }
         function attachFile(track, file) {
           if (track.objectUrl) URL.revokeObjectURL(track.objectUrl);
           track.file = file;
           track.objectUrl = URL.createObjectURL(file);
           track.src = track.objectUrl;
           track.status = 'ready';
+          track.tags = null; track.tagsLoaded = false; track._metaPromise = null;
+          if (track.artUrl) { URL.revokeObjectURL(track.artUrl); track.artUrl = null; }
           loadDuration(track);
         }
-
         function loadDuration(track) {
           if (!track.file || track.duration != null) return;
           var probe = new Audio();
@@ -526,7 +934,6 @@
           });
           probe.src = track.objectUrl;
         }
-
         function trackFromFile(file, relPath) {
           var name = stripExt(file.name);
           var title = name, artist = '';
@@ -537,10 +944,10 @@
             src: null, file: null, objectUrl: null, duration: null,
             status: 'ready', wanted: '', key: (relPath || file.name) + '|' + file.size
           };
+          var f = newTrackFields(); for (var k in f) t[k] = f[k];
           attachFile(t, file);
           return t;
         }
-
         function trackFromXspf(entry) {
           var t = {
             id: ++uid,
@@ -550,15 +957,13 @@
             duration: entry.durationMs ? entry.durationMs / 1000 : null,
             status: 'missing', wanted: entry.location || '', key: 'xspf|' + (entry.location || '') + '|' + (entry.title || '')
           };
+          var f = newTrackFields(); for (var k2 in f) t[k2] = f[k2];
           var loc = (entry.location || '').trim();
           if (/^https?:\/\//i.test(loc)) {
             t.src = loc; t.status = 'ready';
           } else if (loc) {
-            var f = findFileFor(loc);
-            if (f) { attachFile(t, f); return t; }
-            // Same-folder case: a relative location (or a relative file URL)
-            // plays straight from the folder this page sits in — no folder
-            // step needed. Only an actual load failure demotes it to missing.
+            var file = findFileFor(loc);
+            if (file) { attachFile(t, file); return t; }
             var direct = directUrlFor(loc);
             if (direct) {
               t.src = direct;
@@ -568,9 +973,6 @@
           }
           return t;
         }
-
-        // A direct (same-folder) source failed to load: fall back to the
-        // folder-matching flow, and try to match a file already shown.
         function failDirectTrack(track) {
           if (!track || !track.directUrl) return;
           track.directUrl = null;
@@ -582,7 +984,6 @@
           }
           renderList(); renderMeta();
         }
-
         function resolveMissing() {
           var fixed = 0;
           state.tracks.forEach(function (t) {
@@ -621,7 +1022,6 @@
 
         /* ---------------- ingest ---------------- */
 
-        // items: [{file, relPath}]
         function ingest(items, sourceLabel) {
           var audioItems = [], xspfItems = [];
           items.forEach(function (it) {
@@ -632,7 +1032,6 @@
 
           var added = 0;
           if (xspfItems.length) {
-            // Files in the same batch serve as the library; the playlist sets the order.
             var pending = xspfItems.slice();
             var chain = Promise.resolve();
             pending.forEach(function (it) {
@@ -652,7 +1051,7 @@
                     var loc = (en.location || '').trim();
                     if (!loc || /^https?:\/\//i.test(loc)) return false;
                     if (findFileFor(loc)) return false;
-                    return !directUrlFor(loc); // relative locations play from this folder directly
+                    return !directUrlFor(loc);
                   }).length;
                   if (missing) {
                     setStatus('Playlist loaded: ' + parsed.entries.length + ' tracks, ' + missing + ' still need their files — open the folder they live in and they will match by name.', true);
@@ -694,32 +1093,112 @@
           }
         }
 
-        /* ---------------- playback ---------------- */
+        /* ---------------- crossfade engine (Deck A, two elements) ---------------- */
 
-        function loadTrack(i, autoplay) {
+        var fadeTimer = null;
+        var fadeOutgoing = null;
+        var fadeIncoming = null;
+
+        function cancelFade(finishIncoming) {
+          if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+          if (fadeOutgoing) { try { fadeOutgoing.pause(); } catch (e) {} fadeOutgoing.volume = masterVol; }
+          if (fadeIncoming && finishIncoming) fadeIncoming.volume = masterVol;
+          fadeOutgoing = null; fadeIncoming = null;
+          state.fading = false;
+        }
+
+        function applyVolume() {
+          if (!state.fading) {
+            var el = curAudio();
+            el.volume = masterVol;
+            el.muted = state.muted;
+          }
+        }
+
+        function updateMediaSession(t) {
+          if (!('mediaSession' in navigator) || !t) return;
+          try {
+            var meta = { title: displayTitle(t), artist: displayArtist(t) || '', album: displayAlbum(t) || '' };
+            if (t.artUrl) meta.artwork = [{ src: t.artUrl }];
+            navigator.mediaSession.metadata = new MediaMetadata(meta);
+          } catch (e) { /* nicety only */ }
+        }
+
+        function startCrossfadeTo(targetIdx, opts) {
+          opts = opts || {};
+          var t = state.tracks[targetIdx];
+          if (!t || t.status !== 'ready' || !t.src) return false;
+          var outEl = curAudio();
+          var playing = state.index >= 0 && !outEl.paused && !outEl.ended && !!outEl.src;
+          if (!playing || state.crossfadeSec <= 0) {
+            loadTrack(targetIdx, true, opts);
+            return true;
+          }
+          if (state.fading) cancelFade(true);
+          var inEl = otherAudio();
+          fadeOutgoing = outEl;
+          fadeIncoming = inEl;
+          activeDeck = 1 - activeDeck;
+          state.index = targetIdx;
+          state.errStreak = 0;
+          state.fading = true;
+          state.autoFadeDone = false;
+          inEl.src = t.src;
+          inEl.volume = 0;
+          inEl.muted = state.muted;
+          var startAt = opts.startAt || 0;
+          if (startAt > 0) {
+            var seekOnce = function () { try { inEl.currentTime = startAt; } catch (e) {} inEl.removeEventListener('loadedmetadata', seekOnce); };
+            inEl.addEventListener('loadedmetadata', seekOnce);
+          }
+          var p = inEl.play();
+          if (p && p.catch) p.catch(function () { setStatus('Press play to start — browsers only start sound on a click.', true); });
+          ensureMetadata(t);
+          updateDeck(); renderList(); updateMediaSession(t);
+          var durMs = state.crossfadeSec * 1000;
+          var started = Date.now();
+          fadeTimer = setInterval(function () {
+            var k = (Date.now() - started) / durMs;
+            if (k >= 1) k = 1;
+            if (fadeOutgoing) fadeOutgoing.volume = Math.max(0, masterVol * (1 - k));
+            if (fadeIncoming) fadeIncoming.volume = Math.max(0, masterVol * k);
+            if (k >= 1) { cancelFade(true); updateDeck(); }
+          }, 50);
+          return true;
+        }
+
+        /* ---------------- playback (Deck A) ---------------- */
+
+        function loadTrack(i, autoplay, opts) {
+          opts = opts || {};
           var t = state.tracks[i];
           if (!t) return;
           if (t.status !== 'ready' || !t.src) {
             setStatus('“' + t.title + '” has no file yet — open the folder it lives in and it will match by name.', true);
             return;
           }
+          if (state.fading) cancelFade(true);
+          var other = otherAudio();
+          try { other.pause(); } catch (e) {}
           state.index = i;
           state.errStreak = 0;
-          audio.src = t.src;
-          audio.playbackRate = 1;
+          state.autoFadeDone = false;
+          var el = curAudio();
+          el.src = t.src;
+          el.volume = masterVol;
+          el.muted = state.muted;
+          if (opts.startAt) {
+            var seekOnce2 = function () { try { el.currentTime = opts.startAt; } catch (e) {} el.removeEventListener('loadedmetadata', seekOnce2); };
+            el.addEventListener('loadedmetadata', seekOnce2);
+          }
+          ensureMetadata(t);
           updateDeck();
           renderList();
           if (autoplay) {
-            var p = audio.play();
+            var p = el.play();
             if (p && p.catch) p.catch(function () { setStatus('Press play to start — browsers only start sound on a click.', true); });
           }
-          if ('mediaSession' in navigator) {
-            try {
-              navigator.mediaSession.metadata = new MediaMetadata({
-                title: t.title, artist: t.artist || '', album: t.album || ''
-              });
-            } catch (e) { /* metadata is a nicety, not a requirement */ }
-          }
+          updateMediaSession(t);
         }
 
         function togglePlay() {
@@ -728,72 +1207,286 @@
             if (first >= 0) loadTrack(first, true);
             return;
           }
-          if (audio.paused) { audio.play(); } else { audio.pause(); }
+          var el = curAudio();
+          if (state.fading) {
+            var out = fadeOutgoing;
+            cancelFade(true);
+            if (out) { try { out.pause(); } catch (e) {} }
+            el.pause();
+            updateDeck();
+            return;
+          }
+          if (el.paused) { el.play(); } else { el.pause(); }
         }
 
-        function step(dir, auto) {
+        function findNextIndex(dir) {
           var n = state.tracks.length;
-          if (!n) return;
+          if (!n) return -1;
           if (state.shuffle && n > 1) {
-            var r;
-            do { r = Math.floor(Math.random() * n); } while (r === state.index);
-            loadTrack(r, true);
-            return;
+            var tries = 0, r;
+            do { r = Math.floor(Math.random() * n); tries++; } while ((r === state.index || state.tracks[r].status !== 'ready') && tries < 30);
+            return state.tracks[r] && state.tracks[r].status === 'ready' ? r : -1;
           }
           var i = state.index;
           for (var k = 0; k < n; k++) {
             i = (i + dir + n) % n;
-            if (state.tracks[i].status === 'ready') { loadTrack(i, auto !== false); return; }
-            if (dir > 0 && !auto) break;
+            if (state.tracks[i].status === 'ready') return i;
           }
-          if (state.tracks[state.index]) loadTrack(state.index, auto !== false);
+          return -1;
+        }
+        // Target for automatic advance, honoring repeat; -1 means stop.
+        function autoNextIndex() {
+          var n = state.tracks.length;
+          if (!n || state.index < 0) return -1;
+          if (state.repeat === 'one') return state.index;
+          if (state.shuffle) return findNextIndex(1);
+          if (state.index < n - 1 || state.repeat === 'all') return findNextIndex(1);
+          return -1;
         }
 
-        audio.addEventListener('ended', function () {
-          if (state.repeat === 'one') { audio.currentTime = 0; audio.play(); return; }
-          var n = state.tracks.length;
-          var hasNext = state.shuffle || state.index < n - 1;
-          if (state.repeat === 'all' || hasNext) step(1, true);
-          else { updateDeck(); }
-        });
-        audio.addEventListener('play', updateDeck);
-        audio.addEventListener('pause', updateDeck);
-        audio.addEventListener('loadedmetadata', function () {
-          var t = state.tracks[state.index];
-          if (t && isFinite(audio.duration)) t.duration = audio.duration;
-          updateDeck(); renderList();
-        });
-        audio.addEventListener('timeupdate', function () {
-          if (!state.seeking && isFinite(audio.duration) && audio.duration > 0) {
-            seek.value = Math.round((audio.currentTime / audio.duration) * 1000);
+        function step(dir, auto) {
+          var target;
+          if (dir > 0 && auto) target = autoNextIndex();
+          else target = findNextIndex(dir);
+          if (target < 0) { updateDeck(); return; }
+          var el = curAudio();
+          var playing = state.index >= 0 && !el.paused && !el.ended;
+          if (playing && state.crossfadeSec > 0) startCrossfadeTo(target);
+          else loadTrack(target, true);
+        }
+
+        function bindDeckA(el) {
+          el.addEventListener('ended', function () {
+            if (el !== curAudio() || state.fading) return;
+            if (state.repeat === 'one' && state.crossfadeSec <= 0) { el.currentTime = 0; el.play(); return; }
+            var target = autoNextIndex();
+            if (target >= 0) {
+              if (state.crossfadeSec > 0 && target !== state.index) startCrossfadeTo(target);
+              else if (target === state.index) { el.currentTime = 0; el.play(); }
+              else loadTrack(target, true);
+            } else updateDeck();
+          });
+          el.addEventListener('play', function () { if (el === curAudio()) updateDeck(); });
+          el.addEventListener('pause', function () { if (el === curAudio()) updateDeck(); });
+          el.addEventListener('loadedmetadata', function () {
+            if (el !== curAudio()) return;
+            var t = state.tracks[state.index];
+            if (t && isFinite(el.duration)) t.duration = el.duration;
+            updateDeck(); renderList();
+          });
+          el.addEventListener('timeupdate', function () {
+            if (el !== curAudio()) return;
+            if (!state.seeking && isFinite(el.duration) && el.duration > 0) {
+              seek.value = Math.round((el.currentTime / el.duration) * 1000);
+            }
+            tCur.textContent = fmt(el.currentTime);
+            // Auto-crossfade: start the blend as the track nears its end.
+            if (!state.fading && !state.autoFadeDone && state.crossfadeSec > 0 &&
+                isFinite(el.duration) && el.duration > state.crossfadeSec + 0.6 &&
+                !el.paused && el.duration - el.currentTime <= state.crossfadeSec && el.duration - el.currentTime > 0) {
+              var target = autoNextIndex();
+              if (target >= 0) {
+                state.autoFadeDone = true;
+                startCrossfadeTo(target);
+              }
+            }
+          });
+          el.addEventListener('error', function () {
+            if (el !== curAudio() || state.index < 0) return;
+            var t = state.tracks[state.index];
+            if (t && t.directUrl) { failDirectTrack(t); updateDeck(); }
+            state.errStreak++;
+            setStatus('Could not play “' + (t ? t.title : '') + '”.' + (state.errStreak < state.tracks.length ? ' Skipping ahead…' : ''), true);
+            if (state.errStreak < state.tracks.length) {
+              var nx = findNextIndex(1);
+              if (nx >= 0) loadTrack(nx, true);
+            }
+          });
+        }
+        bindDeckA(audioEls[0]);
+        bindDeckA(audioEls[1]);
+
+        /* ---------------- Deck B ---------------- */
+
+        function cuedTrack() {
+          return bState.index >= 0 ? state.tracks[bState.index] : null;
+        }
+        function loadToDeckB(i) {
+          var t = state.tracks[i];
+          if (!t) return;
+          if (t.status !== 'ready' || !t.src) {
+            setStatusB('“' + t.title + '” has no file yet — it can be cued once its file is loaded.');
+            return;
           }
-          tCur.textContent = fmt(audio.currentTime);
+          bState.index = i;
+          audioB.src = t.src;
+          audioB.volume = bState.lastVol;
+          try { audioB.currentTime = 0; } catch (e) {}
+          ensureMetadata(t);
+          updateDeckB();
+          renderList();
+          setStatusB('Cued on Deck B: “' + t.title + '”. Press play on Deck B to preview it.');
+        }
+        function updateDeckB() {
+          var t = cuedTrack();
+          var playing = !!t && !audioB.paused && !audioB.ended;
+          icoPlayB.style.display = playing ? 'none' : '';
+          icoPauseB.style.display = playing ? '' : 'none';
+          btnFadeToB.disabled = !t;
+          if (t) {
+            bTitle.textContent = displayTitle(t);
+            bSub.textContent = [displayArtist(t), displayAlbum(t)].filter(Boolean).join(' · ') || (t.file ? t.file.name : '');
+            if (t.artUrl) { bArt.src = t.artUrl; bArt.style.display = ''; bArtPh.style.display = 'none'; }
+            else { bArt.removeAttribute('src'); bArt.style.display = 'none'; bArtPh.style.display = ''; }
+            if (!t.file) bNote.textContent = 'Playing from its playlist location — open the file itself to read its art and tags.';
+            else if (!t.tagsLoaded) bNote.textContent = 'Reading its embedded tags…';
+            else {
+              var bits = [];
+              if (tagVal(t, 'year')) bits.push(tagVal(t, 'year'));
+              if (tagVal(t, 'track')) bits.push('Track ' + tagVal(t, 'track'));
+              bNote.textContent = bits.length ? bits.join(' · ') : (t.tags && (t.tags.title || t.tags.artist) ? '' : 'No embedded tags found in this file.');
+            }
+            tDurB.textContent = fmt(isFinite(audioB.duration) ? audioB.duration : t.duration);
+          } else {
+            bTitle.textContent = 'Nothing cued';
+            bSub.textContent = 'Use “Cue B” on any track in the playlist below.';
+            bNote.textContent = '';
+            bArt.removeAttribute('src'); bArt.style.display = 'none'; bArtPh.style.display = '';
+            tCurB.textContent = '0:00'; tDurB.textContent = '0:00'; seekB.value = 0;
+          }
+        }
+        btnPlayB.addEventListener('click', function () {
+          if (!cuedTrack()) return;
+          if (audioB.paused) audioB.play(); else audioB.pause();
         });
-        audio.addEventListener('error', function () {
-          if (state.index < 0) return;
-          var t = state.tracks[state.index];
-          if (t && t.directUrl) failDirectTrack(t);
-          state.errStreak++;
-          setStatus('Could not play “' + (t ? t.title : '') + '”.' + (state.errStreak < state.tracks.length ? ' Skipping ahead…' : ''), true);
-          if (state.errStreak < state.tracks.length) step(1, true);
+        document.getElementById('btnRestartB').addEventListener('click', function () {
+          if (!cuedTrack()) return;
+          audioB.currentTime = 0;
         });
+        seekB.addEventListener('input', function () {
+          bState.seeking = true;
+          if (isFinite(audioB.duration) && audioB.duration > 0) tCurB.textContent = fmt((seekB.value / 1000) * audioB.duration);
+        });
+        seekB.addEventListener('change', function () {
+          if (isFinite(audioB.duration) && audioB.duration > 0) audioB.currentTime = (seekB.value / 1000) * audioB.duration;
+          bState.seeking = false;
+        });
+        volB.addEventListener('input', function () {
+          bState.lastVol = volB.value / 100;
+          audioB.volume = bState.lastVol;
+        });
+        audioB.addEventListener('play', updateDeckB);
+        audioB.addEventListener('pause', updateDeckB);
+        audioB.addEventListener('ended', updateDeckB);
+        audioB.addEventListener('loadedmetadata', function () {
+          var t = cuedTrack();
+          if (t && isFinite(audioB.duration)) t.duration = audioB.duration;
+          updateDeckB();
+        });
+        audioB.addEventListener('timeupdate', function () {
+          if (!bState.seeking && isFinite(audioB.duration) && audioB.duration > 0) {
+            seekB.value = Math.round((audioB.currentTime / audioB.duration) * 1000);
+          }
+          tCurB.textContent = fmt(audioB.currentTime);
+        });
+        audioB.volume = 0.9;
+
+        btnFadeToB.addEventListener('click', function () {
+          var t = cuedTrack();
+          if (!t) return;
+          var cueTime = audioB.currentTime || 0;
+          try { audioB.pause(); } catch (e) {}
+          var el = curAudio();
+          var aPlaying = state.index >= 0 && !el.paused && !el.ended;
+          if (aPlaying && state.crossfadeSec > 0) {
+            startCrossfadeTo(bState.index, { startAt: cueTime });
+            setStatus('Crossfading to Deck B — “' + t.title + '” is now the current track.');
+          } else {
+            loadTrack(bState.index, true, { startAt: cueTime });
+            setStatus('Deck B track is now playing on Deck A — “' + t.title + '”.');
+          }
+          setStatusB('Handed over to Deck A at ' + fmt(cueTime) + '.');
+        });
+
+        // Per-element output routing for Deck B (setSinkId).
+        (function initSink() {
+          if (typeof audioB.setSinkId !== 'function' || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+            sinkSelect.disabled = true;
+            sinkNote.textContent = 'This browser cannot route one player to a different output — Deck B plays through the same output as Deck A.';
+            return;
+          }
+          sinkNote.textContent = 'Deck B can play to a different output (e.g. headphones) than Deck A. Device names appear after the browser is allowed to list them.';
+          function populate() {
+            return navigator.mediaDevices.enumerateDevices().then(function (devices) {
+              var current = sinkSelect.value;
+              sinkSelect.innerHTML = '';
+              var def = document.createElement('option');
+              def.value = ''; def.textContent = 'Default output (same as Deck A)';
+              sinkSelect.appendChild(def);
+              var count = 0;
+              devices.forEach(function (d) {
+                if (d.kind !== 'audiooutput') return;
+                count++;
+                var o = document.createElement('option');
+                o.value = d.deviceId;
+                o.textContent = d.label || ('Output ' + count);
+                sinkSelect.appendChild(o);
+              });
+              sinkSelect.value = current;
+              sinkSelect.disabled = count === 0;
+              if (!count) sinkNote.textContent = 'No extra audio outputs were listed — Deck B plays through the same output as Deck A.';
+            }).catch(function () {
+              sinkSelect.disabled = true;
+              sinkNote.textContent = 'The browser would not list audio outputs — Deck B plays through the same output as Deck A.';
+            });
+          }
+          populate();
+          if (navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', populate);
+          sinkSelect.addEventListener('change', function () {
+            audioB.setSinkId(sinkSelect.value || '').then(function () {
+              setStatusB(sinkSelect.value ? 'Deck B now plays to the selected output.' : 'Deck B is back on the default output.');
+            }).catch(function () {
+              setStatusB('That output could not be selected — Deck B stays on the default output.');
+            });
+          });
+        })();
 
         /* ---------------- rendering ---------------- */
 
         function updateDeck() {
           var t = state.tracks[state.index];
-          var playing = !audio.paused && !audio.ended && !!t;
+          var el = curAudio();
+          var playing = !el.paused && !el.ended && !!t;
           deck.classList.toggle('playing', playing);
           icoPlay.style.display = playing ? 'none' : '';
           icoPause.style.display = playing ? '' : 'none';
           btnPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
           if (t) {
-            npTitle.textContent = t.title;
-            npSub.textContent = [t.artist, t.album].filter(Boolean).join(' · ') || (t.file ? t.file.name : (t.wanted ? decodeName(baseName(t.wanted)) : ''));
-            tDur.textContent = fmt(isFinite(audio.duration) ? audio.duration : t.duration);
+            npTitle.textContent = displayTitle(t);
+            npSub.textContent = [displayArtist(t), displayAlbum(t)].filter(Boolean).join(' · ') || (t.file ? t.file.name : (t.wanted ? decodeName(baseName(t.wanted)) : ''));
+            tagTitle.textContent = displayTitle(t) || '—';
+            tagArtist.textContent = displayArtist(t) || '—';
+            tagAlbum.textContent = displayAlbum(t) || '—';
+            tagYear.textContent = tagVal(t, 'year') || '—';
+            tagTrack.textContent = tagVal(t, 'track') || '—';
+            if (t.artUrl) { npArt.src = t.artUrl; npArt.style.display = ''; npArtPh.style.display = 'none'; }
+            else { npArt.removeAttribute('src'); npArt.style.display = 'none'; npArtPh.style.display = ''; }
+            if (!t.file) {
+              npMetaNote.textContent = 'This track is playing from its playlist location, so the page cannot read the file’s bytes — art and tags above are the playlist’s own. Open the folder the file lives in and they will be read from the file itself.';
+            } else if (!t.tagsLoaded) {
+              npMetaNote.textContent = 'Reading the art and tags embedded in this file…';
+            } else if (!t.tags || (!t.tags.title && !t.tags.artist && !t.tags.album && !t.artUrl)) {
+              npMetaNote.textContent = 'No embedded art or tags were found in this file — showing the playlist / file-name info instead.';
+            } else {
+              npMetaNote.textContent = 'Art and tags read from the file itself.';
+            }
+            tDur.textContent = fmt(isFinite(el.duration) ? el.duration : t.duration);
           } else {
             npTitle.textContent = state.tracks.length ? 'Pick a track' : 'Nothing loaded';
             npSub.textContent = state.tracks.length ? 'Choose a track from the playlist below.' : 'Open a folder, add files, or load a playlist to begin.';
+            tagTitle.textContent = '—'; tagArtist.textContent = '—'; tagAlbum.textContent = '—'; tagYear.textContent = '—'; tagTrack.textContent = '—';
+            npArt.removeAttribute('src'); npArt.style.display = 'none'; npArtPh.style.display = '';
+            npMetaNote.textContent = '';
             tCur.textContent = '0:00'; tDur.textContent = '0:00'; seek.value = 0;
           }
         }
@@ -812,25 +1505,26 @@
         function renderList() {
           emptyEl.style.display = state.tracks.length ? 'none' : '';
           tracksEl.innerHTML = '';
+          var el = curAudio();
           state.tracks.forEach(function (t, i) {
             var li = document.createElement('li');
-            li.className = 'track' + (i === state.index ? ' active' : '') + (t.status !== 'ready' ? ' missing' : '');
+            li.className = 'track' + (i === state.index ? ' active' : '') + (i === bState.index ? ' cued' : '') + (t.status !== 'ready' ? ' missing' : '');
             li.dataset.index = i;
 
             var num = document.createElement('span');
             num.className = 'num';
-            num.textContent = (i === state.index && !audio.paused) ? '▶' : String(i + 1);
+            num.textContent = (i === state.index && !el.paused) ? '▶' : String(i + 1);
             li.appendChild(num);
 
             var tt = document.createElement('div');
             tt.className = 'tt';
             var title = document.createElement('div');
-            title.className = 't'; title.textContent = t.title;
+            title.className = 't'; title.textContent = displayTitle(t);
             var artist = document.createElement('div');
             artist.className = 'a';
             artist.textContent = t.status !== 'ready'
               ? 'File not loaded yet — ' + (t.wanted ? decodeName(baseName(t.wanted)) : '')
-              : ([t.artist, t.album].filter(Boolean).join(' · ') || (t.file ? t.file.name : (t.wanted ? decodeName(baseName(t.wanted)) : '')));
+              : ([displayArtist(t), displayAlbum(t)].filter(Boolean).join(' · ') || (t.file ? t.file.name : (t.wanted ? decodeName(baseName(t.wanted)) : '')));
             tt.appendChild(title); tt.appendChild(artist);
             li.appendChild(tt);
 
@@ -843,6 +1537,13 @@
               dur.className = 'dur'; dur.textContent = fmt(t.duration);
               li.appendChild(dur);
             }
+
+            var cue = document.createElement('button');
+            cue.className = 'cue-btn'; cue.type = 'button';
+            cue.textContent = i === bState.index ? 'On B' : 'Cue B';
+            cue.setAttribute('aria-label', 'Load ' + t.title + ' into Deck B');
+            cue.dataset.cue = i;
+            li.appendChild(cue);
 
             var rm = document.createElement('button');
             rm.className = 'rm'; rm.type = 'button'; rm.textContent = '×';
@@ -857,10 +1558,10 @@
         /* ---------------- controls wiring ---------------- */
 
         btnPlay.addEventListener('click', togglePlay);
-        document.getElementById('btnNext').addEventListener('click', function () { step(1, true); });
+        document.getElementById('btnNext').addEventListener('click', function () { step(1, false); });
         document.getElementById('btnPrev').addEventListener('click', function () {
-          if (audio.currentTime > 3) { audio.currentTime = 0; return; }
-          step(-1, true);
+          if (curAudio().currentTime > 3 && state.index >= 0) { curAudio().currentTime = 0; return; }
+          step(-1, false);
         });
         btnShuffle.addEventListener('click', function () {
           state.shuffle = !state.shuffle;
@@ -876,30 +1577,44 @@
         });
         seek.addEventListener('input', function () {
           state.seeking = true;
-          if (isFinite(audio.duration) && audio.duration > 0) {
-            tCur.textContent = fmt((seek.value / 1000) * audio.duration);
-          }
+          var el = curAudio();
+          if (isFinite(el.duration) && el.duration > 0) tCur.textContent = fmt((seek.value / 1000) * el.duration);
         });
         seek.addEventListener('change', function () {
-          if (isFinite(audio.duration) && audio.duration > 0) {
-            audio.currentTime = (seek.value / 1000) * audio.duration;
+          var el = curAudio();
+          if (isFinite(el.duration) && el.duration > 0) {
+            el.currentTime = (seek.value / 1000) * el.duration;
+            state.autoFadeDone = false;
           }
           state.seeking = false;
         });
         vol.addEventListener('input', function () {
-          audio.volume = vol.value / 100;
-          if (audio.volume > 0) { audio.muted = false; state.lastVol = audio.volume; }
+          masterVol = vol.value / 100;
+          if (masterVol > 0) { state.muted = false; state.lastVol = masterVol; }
+          applyVolume();
         });
         document.getElementById('btnMute').addEventListener('click', function () {
-          if (audio.muted || audio.volume === 0) {
-            audio.muted = false; audio.volume = state.lastVol || 0.9; vol.value = Math.round(audio.volume * 100);
+          if (state.muted || masterVol === 0) {
+            state.muted = false; masterVol = state.lastVol || 0.9; vol.value = Math.round(masterVol * 100);
           } else {
-            state.lastVol = audio.volume; audio.muted = true;
+            state.lastVol = masterVol; state.muted = true;
           }
+          audioEls.forEach(function (e) { e.muted = state.muted; });
+          applyVolume();
         });
-        audio.volume = 0.9;
+        fadeRange.addEventListener('input', function () {
+          state.crossfadeSec = parseFloat(fadeRange.value) || 0;
+          fadeVal.textContent = state.crossfadeSec.toFixed(1) + 's';
+        });
+        audioEls.forEach(function (e) { e.volume = masterVol; });
 
         tracksEl.addEventListener('click', function (e) {
+          var cueBtn = e.target.closest('[data-cue]');
+          if (cueBtn) {
+            e.stopPropagation();
+            loadToDeckB(parseInt(cueBtn.dataset.cue, 10));
+            return;
+          }
           var rmBtn = e.target.closest('[data-remove]');
           if (rmBtn) {
             e.stopPropagation();
@@ -907,28 +1622,45 @@
             return;
           }
           var li = e.target.closest('li.track');
-          if (li) loadTrack(parseInt(li.dataset.index, 10), true);
+          if (li) {
+            var idx = parseInt(li.dataset.index, 10);
+            var el = curAudio();
+            var playing = state.index >= 0 && !el.paused && !el.ended && idx !== state.index;
+            if (playing && state.crossfadeSec > 0) startCrossfadeTo(idx);
+            else loadTrack(idx, true);
+          }
         });
 
         function removeTrack(i) {
           var t = state.tracks[i];
           if (!t) return;
           if (t.objectUrl) URL.revokeObjectURL(t.objectUrl);
+          if (t.artUrl) URL.revokeObjectURL(t.artUrl);
           state.tracks.splice(i, 1);
+          if (i === bState.index) {
+            bState.index = -1; audioB.removeAttribute('src'); audioB.load();
+          } else if (i < bState.index) bState.index--;
           if (i === state.index) {
-            state.index = -1; audio.removeAttribute('src'); audio.load();
+            if (state.fading) cancelFade(true);
+            state.index = -1;
+            audioEls.forEach(function (e) { e.removeAttribute('src'); e.load(); });
           } else if (i < state.index) state.index--;
-          renderList(); renderMeta(); updateDeck();
+          renderList(); renderMeta(); updateDeck(); updateDeckB();
         }
 
         document.getElementById('btnClear').addEventListener('click', function () {
-          state.tracks.forEach(function (t) { if (t.objectUrl) URL.revokeObjectURL(t.objectUrl); });
-          state.tracks = []; state.index = -1;
+          state.tracks.forEach(function (t) {
+            if (t.objectUrl) URL.revokeObjectURL(t.objectUrl);
+            if (t.artUrl) URL.revokeObjectURL(t.artUrl);
+          });
+          state.tracks = []; state.index = -1; bState.index = -1;
           byPath.clear(); byName.clear();
-          audio.removeAttribute('src'); audio.load();
+          if (state.fading) cancelFade(true);
+          audioEls.forEach(function (e) { e.removeAttribute('src'); e.load(); });
+          audioB.removeAttribute('src'); audioB.load();
           plTitle.textContent = 'Playlist';
-          setStatus('');
-          renderList(); renderMeta(); updateDeck();
+          setStatus(''); setStatusB('');
+          renderList(); renderMeta(); updateDeck(); updateDeckB();
         });
 
         /* ---------------- pickers ---------------- */
@@ -1016,23 +1748,24 @@
         document.addEventListener('keydown', function (e) {
           var tag = (e.target && e.target.tagName) || '';
           if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          var el = curAudio();
           if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
-          else if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.currentTime + 10, isFinite(audio.duration) ? audio.duration : audio.currentTime + 10); }
-          else if (e.key === 'ArrowLeft') { audio.currentTime = Math.max(audio.currentTime - 10, 0); }
-          else if (e.key === 'n' || e.key === 'N') { step(1, true); }
-          else if (e.key === 'p' || e.key === 'P') { step(-1, true); }
+          else if (e.key === 'ArrowRight') { el.currentTime = Math.min(el.currentTime + 10, isFinite(el.duration) ? el.duration : el.currentTime + 10); }
+          else if (e.key === 'ArrowLeft') { el.currentTime = Math.max(el.currentTime - 10, 0); }
+          else if (e.key === 'n' || e.key === 'N') { step(1, false); }
+          else if (e.key === 'p' || e.key === 'P') { step(-1, false); }
         });
 
         if ('mediaSession' in navigator) {
           try {
-            navigator.mediaSession.setActionHandler('play', function () { audio.play(); });
-            navigator.mediaSession.setActionHandler('pause', function () { audio.pause(); });
-            navigator.mediaSession.setActionHandler('previoustrack', function () { step(-1, true); });
-            navigator.mediaSession.setActionHandler('nexttrack', function () { step(1, true); });
+            navigator.mediaSession.setActionHandler('play', function () { curAudio().play(); });
+            navigator.mediaSession.setActionHandler('pause', function () { curAudio().pause(); });
+            navigator.mediaSession.setActionHandler('previoustrack', function () { step(-1, false); });
+            navigator.mediaSession.setActionHandler('nexttrack', function () { step(1, false); });
           } catch (e) { /* optional */ }
         }
 
-        renderList(); renderMeta(); updateDeck();
+        renderList(); renderMeta(); updateDeck(); updateDeckB();
       })();
     </script>
   </body>
