@@ -2,8 +2,8 @@
     file-toolbox.ps1
     One small window holding the five tools:
 
-      1. Convert OGG  - every .ogg / .oga in a folder becomes .mp3 or .m4a
-                        (needs ffmpeg; originals never touched)
+      1. Convert OGG + WMA - every .ogg / .oga / .wma in a folder becomes
+                        .mp3 or .m4a (needs ffmpeg; originals never touched)
       2. Strip Track Numbers - removes leading track numbers from audio
                         file names, shows the plan, asks before renaming,
                         never overwrites (collisions get " (2)", " (3)"...)
@@ -47,11 +47,11 @@ function Convert-OggFiles([string]$folder, [string]$format, [bool]$recurse) {
         return
     }
     if ($recurse) {
-        $files = Get-ChildItem -Path $folder -File -Recurse | Where-Object { $_.Extension -in '.ogg', '.oga' }
+        $files = Get-ChildItem -Path $folder -File -Recurse | Where-Object { $_.Extension -in '.ogg', '.oga', '.wma' }
     } else {
-        $files = Get-ChildItem -Path $folder -File | Where-Object { $_.Extension -in '.ogg', '.oga' }
+        $files = Get-ChildItem -Path $folder -File | Where-Object { $_.Extension -in '.ogg', '.oga', '.wma' }
     }
-    if (-not $files) { Log "No .ogg files found in $folder."; return }
+    if (-not $files) { Log "No .ogg or .wma files found in $folder."; return }
 
     $done = 0; $skipped = 0; $failed = 0
     foreach ($f in $files) {
@@ -311,7 +311,7 @@ $form.Controls.Add($btnBrowse)
 
 # --- convert group
 $grpConvert = New-Object System.Windows.Forms.GroupBox
-$grpConvert.Text = '1. Convert OGG to MP3 or M4A (uses the folder above)'
+$grpConvert.Text = '1. Convert OGG + WMA to MP3 or M4A (uses the folder above)'
 $grpConvert.Location = New-Object System.Drawing.Point(12, 48)
 $grpConvert.Size = New-Object System.Drawing.Size(720, 64)
 $form.Controls.Add($grpConvert)
