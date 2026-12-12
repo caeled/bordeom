@@ -113,49 +113,55 @@ function Strip-TrackNumbers([string]$folder, [bool]$recurse) {
 }
 
 # ------------------------------------------------------ tool 3: link check
+# Faithful port of Check-LibraryLinks.ps1 (2026-12-10): GET with a browser
+# user-agent, 10-second timeout, same Result words, same CSV shape.
 function Check-Links([string]$listFile, [int]$skip, [int]$max) {
-    if (-not (Test-Path $listFile)) { Log "List file not found: $listFile"; return }
-    $urls = Get-Content $listFile | ForEach-Object { $_.Trim() } |
-            Where-Object { $_ -ne '' -and -not $_.StartsWith('#') }
+    if (-not (Test-Path $listFile)) { Log "List not found: $listFile"; return }
+    $urls = Get-Content $listFile | Where-Object { $_ -match '^\s*https?://' } | ForEach-Object { $_.Trim() }
+    $total = $urls.Count
     if ($skip -gt 0) { $urls = $urls | Select-Object -Skip $skip }
     if ($max -gt 0)  { $urls = $urls | Select-Object -First $max }
     if (-not $urls) { Log "Nothing to check after Skip/Max."; return }
 
-    $csvPath = Join-Path (Split-Path $listFile -Parent) 'library-link-results.csv'
-    Log "Checking $($urls.Count) address(es), one request each. Results: $csvPath"
+    $csvPath = Join-Path $PSScriptRoot 'library-link-results.csv'
+    Log "Checking $($urls.Count) of $total addresses (skip $skip). One at a time. Results: $csvPath"
 
-    $counts = @{ Fine = 0; Walled = 0; ServerError = 0; Dead = 0 }
+    $headers = @{ 'User-Agent' = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' }
+    $done = 0; $okCount = 0
+    $tally = @{}
     foreach ($url in $urls) {
-        $code = 0; $result = 'Dead'
+        $done++
+        $status = ''
+        $note = ''
         try {
-            $resp = Invoke-WebRequest -Uri $url -Method Head -TimeoutSec 15 `
-                        -MaximumRedirection 5 -UseBasicParsing -ErrorAction Stop
-            $code = [int]$resp.StatusCode
-            $result = 'Fine'
+            $resp = Invoke-WebRequest -Uri $url -Method Get -Headers $headers -TimeoutSec 10 -MaximumRedirection 5 -UseBasicParsing
+            $status = [int]$resp.StatusCode
+            if ($status -ge 200 -and $status -lt 400) { $note = 'ok'; $okCount++ } else { $note = 'answered' }
         } catch {
-            if ($_.Exception.Response) {
-                $code = [int]$_.Exception.Response.StatusCode
-                if ($code -eq 401 -or $code -eq 403) { $result = 'Walled' }
-                elseif ($code -eq 405) { $result = 'Fine' }        # method refused = answered, alive
-                elseif ($code -eq 404 -or $code -eq 410) { $result = 'Dead' }
-                elseif ($code -ge 500) { $result = 'ServerError' }
-                elseif ($code -ge 400) { $result = 'Walled' }
-                else { $result = 'Fine' }
+            $ex = $_.Exception
+            if ($ex.Response) {
+                try { $status = [int]$ex.Response.StatusCode } catch { $status = '' }
+                if ($status -eq 404 -or $status -eq 410) { $note = 'DEAD' }
+                elseif ($status -eq 401 -or $status -eq 403 -or $status -eq 429) { $note = 'walled' }
+                elseif ($status -ge 500) { $note = 'server-error' }
+                else { $note = 'http-other' }
             } else {
-                $code = 0; $result = 'Dead'                        # no answer at all
+                $status = ''
+                $note = 'unreachable: ' + $ex.Message.Split([Environment]::NewLine)[0]
+                if ($note.Length -gt 120) { $note = $note.Substring(0, 120) }
             }
         }
-        $counts[$result]++
-        Log "$result ($code)  $url"
-        $row = [PSCustomObject]@{ Url = $url; Result = $result; Code = $code }
-        if (Test-Path $csvPath) {
-            $row | Export-Csv $csvPath -NoTypeInformation -Append
-        } else {
-            $row | Export-Csv $csvPath -NoTypeInformation
+        if ($tally.ContainsKey($note)) { $tally[$note]++ } else { $tally[$note] = 1 }
+        $row = [PSCustomObject]@{ Url = $url; Status = $status; Result = $note }
+        $row | Export-Csv -Path $csvPath -NoTypeInformation -Append -Encoding UTF8
+        if ($done % 20 -eq 0 -or $done -eq $urls.Count) {
+            Log ("{0}/{1} checked - {2} fine so far" -f $done, $urls.Count, $okCount)
         }
         [System.Windows.Forms.Application]::DoEvents()
     }
-    Log "Link check done. Fine: $($counts.Fine)   Walled: $($counts.Walled)   Server errors: $($counts.ServerError)   Dead: $($counts.Dead)"
+    $parts = $tally.GetEnumerator() | Sort-Object Name | ForEach-Object { "$($_.Name): $($_.Value)" }
+    Log ("Link check done. " + ($parts -join '   '))
+    Log "Sort the CSV by the Result column: DEAD is the column that matters."
 }
 
 # ---------------------------------------------------------------- the form
