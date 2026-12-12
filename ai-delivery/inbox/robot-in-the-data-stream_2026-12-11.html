@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Robot in the Data Stream</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #edf0f5;
+        --ink: #141a2c;
+        --ink-soft: #4a5468;
+        --panel: #ffffff;
+        --line: #d3d9e4;
+        --accent: #c9331f;
+        --accent-ink: #ffffff;
+        --chip: rgba(8, 11, 26, 0.82);
+        --chip-ink: #f5d13d;
+        --stage-line: #232a45;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #070912;
+          --ink: #e9ecf4;
+          --ink-soft: #9aa5bb;
+          --panel: #101527;
+          --line: #262e47;
+          --accent: #e2483d;
+          --accent-ink: #ffffff;
+          --chip: rgba(8, 11, 26, 0.85);
+          --chip-ink: #f5d13d;
+          --stage-line: #2c3554;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", "Segoe UI", system-ui, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px 18px 48px;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 5.2vw, 3.1rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.015em;
+        margin: 0 0 12px;
+      }
+      .lede {
+        font-size: clamp(1rem, 2.2vw, 1.16rem);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 46rem;
+        margin: 0 0 22px;
+      }
+      .lede strong { color: var(--ink); }
+
+      .stage {
+        position: relative;
+        height: clamp(360px, 62vh, 620px);
+        border: 1px solid var(--stage-line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0a0e24;
+        box-shadow: 0 18px 44px rgba(5, 8, 20, 0.28);
+      }
+      .stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .pill {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: var(--chip-ink);
+        background: var(--chip);
+        border: 1px solid rgba(245, 209, 61, 0.35);
+        border-radius: 999px;
+        padding: 7px 12px;
+        pointer-events: none;
+      }
+      .pill.frozen { color: #c8cede; border-color: rgba(200, 206, 222, 0.35); }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .controls button, .controls select {
+        font-family: inherit;
+        font-size: 0.95rem;
+        min-height: 2.75rem;
+      }
+      #playBtn {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border: 1px solid var(--accent);
+        border-radius: 10px;
+        font-weight: 800;
+        padding: 0 22px;
+        cursor: pointer;
+        min-width: 11.5rem;
+      }
+      .group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 6px 12px;
+      }
+      .group .glabel {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
+      .seg { display: flex; gap: 4px; }
+      .seg button {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        border-radius: 7px;
+        min-width: 2.75rem;
+        padding: 0 10px;
+        font-size: 1.05rem;
+        cursor: pointer;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      input[type="range"] { width: 130px; accent-color: var(--accent); min-height: 2.75rem; }
+      .speedval {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.85rem;
+        min-width: 3ch;
+      }
+      .controls select {
+        border: none;
+        background: transparent;
+        color: var(--ink);
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0 2px;
+      }
+      #peekBtn {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0 18px;
+        cursor: pointer;
+      }
+      #peekBtn[aria-pressed="true"] {
+        border-color: #f5d13d;
+        background: #f5d13d;
+        color: #141a2c;
+      }
+      .hint {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        margin: 12px 2px 0;
+      }
+
+      .explain {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+        margin-top: 40px;
+      }
+      @media (max-width: 760px) {
+        .explain { grid-template-columns: 1fr; gap: 20px; }
+      }
+      .explain h2 {
+        font-size: 1.06rem;
+        font-weight: 800;
+        margin: 0 0 8px;
+        padding-top: 12px;
+        border-top: 3px solid var(--accent);
+      }
+      .explain p {
+        margin: 0;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        font-size: 0.97rem;
+      }
+      footer {
+        margin-top: 44px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+        line-height: 1.55;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>There&rsquo;s a robot in the noise.</h1>
+      <p class="lede">
+        Thousands of tiny dashes fill this screen &mdash; the same mix of colors, lengths, and
+        angles everywhere. Nothing outlines the robot and nothing shades it in. The only thing
+        that sets its dashes apart is that <strong>they move together</strong>, streaming one way
+        through its silhouette while the rest of the field just shimmers. Your visual system
+        does the rest. <strong>Pause the stream, and the robot is gone.</strong>
+      </p>
+
+      <div class="stage" id="stage">
+        <canvas id="stream" aria-label="A field of colorful dashes. While the stream plays, the dashes inside a robot silhouette flow together and the robot becomes visible; paused, it disappears into the noise."></canvas>
+        <div class="pill" id="pill">STREAMING &mdash; ROBOT VISIBLE</div>
+      </div>
+
+      <div class="controls">
+        <button id="playBtn" type="button">&#10074;&#10074;&nbsp; Pause the stream</button>
+
+        <div class="group" role="group" aria-label="Stream direction">
+          <span class="glabel">Flow</span>
+          <div class="seg" id="dirSeg">
+            <button type="button" data-dir="down" aria-pressed="true" title="Stream flows down">&#8595;</button>
+            <button type="button" data-dir="up" aria-pressed="false" title="Stream flows up">&#8593;</button>
+            <button type="button" data-dir="right" aria-pressed="false" title="Stream flows right">&#8594;</button>
+            <button type="button" data-dir="left" aria-pressed="false" title="Stream flows left">&#8592;</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="glabel" for="speed">Speed</label>
+          <input id="speed" type="range" min="0.4" max="2.6" step="0.1" value="1" />
+          <span class="speedval" id="speedVal">1.0&times;</span>
+        </div>
+
+        <div class="group">
+          <label class="glabel" for="density">Dashes</label>
+          <select id="density">
+            <option value="120">Calm</option>
+            <option value="80" selected>Busy</option>
+            <option value="54">Packed</option>
+          </select>
+        </div>
+
+        <button id="peekBtn" type="button" aria-pressed="false">Peek &mdash; trace the robot</button>
+      </div>
+      <p class="hint">Tip: press play, find the robot, then pause &mdash; same dashes, no robot. Spacebar also pauses.</p>
+
+      <section class="explain">
+        <div>
+          <h2>Try it: freeze the stream</h2>
+          <p>
+            Hit pause. The last frame stays on screen and the robot dissolves into static &mdash;
+            every dash that formed it is still right there, indistinguishable from the rest.
+            Press play and it steps back out of the noise. It is the same trick as the bird clip
+            that&rsquo;s been going around: pause the video, and the bird is simply not there.
+          </p>
+        </div>
+        <div>
+          <h2>Why your brain finds it</h2>
+          <p>
+            This is motion-defined form perception. Your visual system groups elements that move
+            together &mdash; the Gestalt principle of <em>common fate</em> &mdash; and reads the
+            boundary where one motion meets a different motion as the edge of an object. The
+            shape is never drawn. Your brain infers it entirely from the disagreement between
+            two motions.
+          </p>
+        </div>
+        <div>
+          <h2>How the trick is honest</h2>
+          <p>
+            Every dash on this page is drawn from the same random mix of colors, lengths, and
+            angles, inside the robot and out. Dashes inside the silhouette ride the stream and
+            wrap around within it; dashes outside only jitter in place. No outline, no tint, no
+            shadow &mdash; motion is the only difference. The Peek button breaks the rule on
+            purpose, if you want to check the silhouette is really there.
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        A version of the motion-defined-form clip shared by Steve (@SteveKBark) &mdash; his had
+        a bird hidden in the static. This one runs an AI robot through the data stream instead.
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var stage = document.getElementById("stage");
+        var canvas = document.getElementById("stream");
+        var ctx = canvas.getContext("2d");
+        var pill = document.getElementById("pill");
+        var playBtn = document.getElementById("playBtn");
+        var peekBtn = document.getElementById("peekBtn");
+        var speedInput = document.getElementById("speed");
+        var speedVal = document.getElementById("speedVal");
+        var densitySel = document.getElementById("density");
+        var dirSeg = document.getElementById("dirSeg");
+
+        var PALETTE = [
+          "#d93a2b", "#d93a2b", "#e86a2a", "#f2a03d", "#f5d13d", "#f5d13d",
+          "#2b5fd9", "#2b5fd9", "#39c2d7", "#e8e6df", "#7a4fd0", "#274b9f"
+        ];
+        var BG = "#0a0e24";
+
+        var W = 0, H = 0;
+        var robotX = 0, robotY = 0, robotW = 0, robotH = 0;
+        var mask = null;
+        var ground = [];
+        var figure = [];
+        var playing = false;
+        var rafId = null;
+        var lastT = 0;
+        var bobT = Math.random() * 20;
+        var bobX = 0, bobY = 0;
+        var speedMul = 1;
+        var direction = "down";
+        var peek = false;
+        var densityDiv = 80;
+
+        /* ---------- robot silhouette, drawn in a 100 x 118 unit box ---------- */
+        function rr(c, x, y, w, h, r) {
+          c.moveTo(x + r, y);
+          c.lineTo(x + w - r, y);
+          c.quadraticCurveTo(x + w, y, x + w, y + r);
+          c.lineTo(x + w, y + h - r);
+          c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          c.lineTo(x + r, y + h);
+          c.quadraticCurveTo(x, y + h, x, y + h - r);
+          c.lineTo(x, y + r);
+          c.quadraticCurveTo(x, y, x + r, y);
+          c.closePath();
+        }
+        function circle(c, cx, cy, r) {
+          c.moveTo(cx + r, cy);
+          c.arc(cx, cy, r, 0, Math.PI * 2);
+        }
+        function drawRobotPath(c, ox, oy, w, h) {
+          c.save();
+          c.translate(ox, oy);
+          c.scale(w / 100, h / 118);
+          c.beginPath();
+          circle(c, 50, 5, 4);                 /* antenna ball */
+          rr(c, 48.2, 8, 3.6, 8, 1.5);         /* antenna stem */
+          rr(c, 21, 14, 58, 33, 9);            /* head */
+          rr(c, 14.5, 26, 6.5, 12, 2.5);       /* left ear */
+          rr(c, 79, 26, 6.5, 12, 2.5);         /* right ear */
+          rr(c, 43, 47, 14, 6, 2);             /* neck */
+          rr(c, 25, 52, 50, 36, 8);            /* torso */
+          c.save();                            /* left arm */
+          c.translate(17, 70); c.rotate(0.24);
+          rr(c, -5, -18, 10, 36, 5);
+          c.restore();
+          c.save();                            /* right arm */
+          c.translate(83, 70); c.rotate(-0.24);
+          rr(c, -5, -18, 10, 36, 5);
+          c.restore();
+          circle(c, 10.5, 87.5, 5.4);          /* left hand */
+          circle(c, 89.5, 87.5, 5.4);          /* right hand */
+          rr(c, 32, 88, 13, 19, 3);            /* left leg */
+          rr(c, 55, 88, 13, 19, 3);            /* right leg */
+          rr(c, 28.5, 106, 18.5, 8, 3);        /* left foot */
+          rr(c, 53, 106, 18.5, 8, 3);          /* right foot */
+          c.restore();
+        }
+
+        /* ---------- mask: sampled silhouette + flow spans ---------- */
+        function buildMask() {
+          var mw = Math.max(50, Math.round(robotW));
+          var mh = Math.max(50, Math.round(robotH));
+          var mc = document.createElement("canvas");
+          mc.width = mw; mc.height = mh;
+          var mctx = mc.getContext("2d", { willReadFrequently: true });
+          drawRobotPath(mctx, 0, 0, mw, mh);
+          mctx.fillStyle = "#ffffff";
+          mctx.fill();
+          var data = mctx.getImageData(0, 0, mw, mh).data;
+          function inside(x, y) {
+            x |= 0; y |= 0;
+            if (x < 0 || y < 0 || x >= mw || y >= mh) return false;
+            return data[(y * mw + x) * 4 + 3] > 120;
+          }
+          var pts = [];
+          var y, x;
+          for (y = 1; y < mh - 1; y += 2) {
+            for (x = 1; x < mw - 1; x += 3) {
+              if (inside(x, y)) pts.push({ x: x, y: y });
+            }
+          }
+          /* vertical-flow spans: runs of "inside" down each sampled column */
+          var colSpans = {};
+          for (x = 1; x < mw - 1; x += 3) {
+            var spans = [], start = -1, prev = -1;
+            for (y = 1; y < mh - 1; y += 2) {
+              if (inside(x, y)) {
+                if (start < 0) start = y;
+                prev = y;
+              } else if (start >= 0) {
+                if (prev - start > 6) spans.push([start, prev]);
+                start = -1;
+              }
+            }
+            if (start >= 0 && prev - start > 6) spans.push([start, prev]);
+            if (spans.length) colSpans[Math.round(x / 3)] = spans;
+          }
+          /* horizontal-flow spans: runs of "inside" along each sampled row */
+          var rowSpans = {};
+          for (y = 1; y < mh - 1; y += 3) {
+            var rspans = [], rstart = -1, rprev = -1;
+            for (x = 1; x < mw - 1; x += 2) {
+              if (inside(x, y)) {
+                if (rstart < 0) rstart = x;
+                rprev = x;
+              } else if (rstart >= 0) {
+                if (rprev - rstart > 6) rspans.push([rstart, rprev]);
+                rstart = -1;
+              }
+            }
+            if (rstart >= 0 && rprev - rstart > 6) rspans.push([rstart, rprev]);
+            if (rspans.length) rowSpans[Math.round(y / 3)] = rspans;
+          }
+          /* occupancy grid (cell 6px): cells the silhouette touches. Ground
+             dashes are kept out of these cells only — no wide halo — so a
+             frozen frame keeps the same dash density inside and out. */
+          var cell = 6;
+          var gw = Math.ceil(mw / cell), gh = Math.ceil(mh / cell);
+          var grid = new Uint8Array(gw * gh);
+          var i, marked = 0;
+          for (i = 0; i < pts.length; i++) {
+            var ci = Math.floor(pts[i].y / cell) * gw + Math.floor(pts[i].x / cell);
+            if (!grid[ci]) { grid[ci] = 1; marked++; }
+          }
+          mask = {
+            w: mw, h: mh, pts: pts,
+            colSpans: colSpans, rowSpans: rowSpans,
+            grid: grid, gw: gw, gh: gh, cell: cell,
+            excludedArea: marked * cell * cell
+          };
+        }
+        function nearRobot(lx, ly) {
+          if (!mask) return false;
+          var cx = Math.floor(lx / mask.cell), cy = Math.floor(ly / mask.cell);
+          if (cx < 0 || cy < 0 || cx >= mask.gw || cy >= mask.gh) return false;
+          return mask.grid[cy * mask.gw + cx] === 1;
+        }
+        function maskArea() { return mask ? mask.pts.length * 6 : 0; }
+
+        /* ---------- particles ---------- */
+        function style() {
+          return {
+            c: (Math.random() * PALETTE.length) | 0,
+            a: Math.random() * Math.PI,
+            l: 6 + Math.random() * 8
+          };
+        }
+        function spawnFigure() {
+          figure = [];
+          if (!mask || !mask.pts.length) return;
+          var vertical = direction === "down" || direction === "up";
+          var target = Math.max(60, Math.round(maskArea() / densityDiv));
+          var guard = target * 40, n = 0;
+          while (figure.length < target && n < guard) {
+            n++;
+            var p = mask.pts[(Math.random() * mask.pts.length) | 0];
+            var s = style();
+            if (vertical) {
+              var spans = mask.colSpans[Math.round(p.x / 3)];
+              if (!spans) continue;
+              var span = null;
+              for (var i = 0; i < spans.length; i++) {
+                if (p.y >= spans[i][0] && p.y <= spans[i][1]) { span = spans[i]; break; }
+              }
+              if (!span) continue;
+              s.fixed = p.x; s.s0 = span[0]; s.len = span[1] - span[0]; s.pos = p.y;
+            } else {
+              var rspans = mask.rowSpans[Math.round(p.y / 3)];
+              if (!rspans) continue;
+              var rspan = null;
+              for (var j = 0; j < rspans.length; j++) {
+                if (p.x >= rspans[j][0] && p.x <= rspans[j][1]) { rspan = rspans[j]; break; }
+              }
+              if (!rspan) continue;
+              s.fixed = p.y; s.s0 = rspan[0]; s.len = rspan[1] - rspan[0]; s.pos = p.x;
+            }
+            figure.push(s);
+          }
+        }
+        function spawnGround() {
+          ground = [];
+          /* ground covers everything except the silhouette cells, at the
+             same density the figure dashes have inside it */
+          var openArea = W * H - (mask ? mask.excludedArea : 0);
+          var target = Math.max(0, Math.round(openArea / densityDiv));
+          var guard = target * 30, n = 0;
+          while (ground.length < target && n < guard) {
+            n++;
+            var x = Math.random() * W, y = Math.random() * H;
+            if (nearRobot(x - robotX, y - robotY)) continue;
+            var s = style();
+            s.x = x; s.y = y;
+            ground.push(s);
+          }
+        }
+        function spawnAll() { spawnFigure(); spawnGround(); }
+
+        /* ---------- motion + render ---------- */
+        function update(dt) {
+          bobT += dt;
+          bobX = Math.sin(bobT * 0.6) * 7;
+          bobY = Math.sin(bobT * 0.85 + 1.3) * 5;
+          var v = 58 * speedMul;
+          if (direction === "up" || direction === "left") v = -v;
+          for (var i = 0; i < figure.length; i++) {
+            var f = figure[i];
+            f.pos += v * dt;
+            var rel = (f.pos - f.s0) % f.len;
+            if (rel < 0) rel += f.len;
+            f.pos = f.s0 + rel;
+          }
+        }
+        function draw() {
+          ctx.fillStyle = BG;
+          ctx.fillRect(0, 0, W, H);
+          var paths = [];
+          var counts = [];
+          var i;
+          for (i = 0; i < PALETTE.length; i++) { paths.push(new Path2D()); counts.push(0); }
+          function seg(x, y, p) {
+            var jx = (Math.random() * 2 - 1) * 2.2;
+            var jy = (Math.random() * 2 - 1) * 2.2;
+            var cx = x + jx, cy = y + jy;
+            var dx = Math.cos(p.a) * p.l * 0.5;
+            var dy = Math.sin(p.a) * p.l * 0.5;
+            paths[p.c].moveTo(cx - dx, cy - dy);
+            paths[p.c].lineTo(cx + dx, cy + dy);
+            counts[p.c]++;
+          }
+          for (i = 0; i < ground.length; i++) seg(ground[i].x, ground[i].y, ground[i]);
+          var vertical = direction === "down" || direction === "up";
+          for (i = 0; i < figure.length; i++) {
+            var f = figure[i];
+            if (vertical) seg(robotX + bobX + f.fixed, robotY + bobY + f.pos, f);
+            else seg(robotX + bobX + f.pos, robotY + bobY + f.fixed, f);
+          }
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = "round";
+          for (i = 0; i < PALETTE.length; i++) {
+            if (!counts[i]) continue;
+            ctx.strokeStyle = PALETTE[i];
+            ctx.stroke(paths[i]);
+          }
+          if (peek) {
+            drawRobotPath(ctx, robotX + bobX, robotY + bobY, robotW, robotH);
+            ctx.fillStyle = "rgba(245, 209, 61, 0.07)";
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = "#f5d13d";
+            ctx.stroke();
+          }
+        }
+        function frame(t) {
+          if (!playing) return;
+          var dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016);
+          lastT = t;
+          update(dt);
+          draw();
+          rafId = requestAnimationFrame(frame);
+        }
+        function setPlaying(on) {
+          playing = on;
+          if (playing) {
+            lastT = 0;
+            rafId = requestAnimationFrame(frame);
+            playBtn.innerHTML = "&#10074;&#10074;&nbsp; Pause the stream";
+            pill.textContent = "STREAMING \u2014 ROBOT VISIBLE";
+            pill.classList.remove("frozen");
+          } else {
+            if (rafId) cancelAnimationFrame(rafId);
+            playBtn.innerHTML = "&#9654;&nbsp; Play the stream";
+            pill.textContent = "FROZEN \u2014 ROBOT HIDDEN";
+            pill.classList.add("frozen");
+          }
+        }
+
+        /* ---------- sizing ---------- */
+        function resize() {
+          var r = stage.getBoundingClientRect();
+          W = Math.max(280, Math.round(r.width));
+          H = Math.max(280, Math.round(r.height));
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = W * dpr;
+          canvas.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          robotH = H * 0.84;
+          robotW = (robotH * 100) / 118;
+          if (robotW > W * 0.84) {
+            robotW = W * 0.84;
+            robotH = (robotW * 118) / 100;
+          }
+          robotX = (W - robotW) / 2;
+          robotY = (H - robotH) / 2;
+          buildMask();
+          spawnAll();
+          draw();
+        }
+        var resizeTimer = null;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resize, 180);
+        });
+
+        /* ---------- controls ---------- */
+        playBtn.addEventListener("click", function () { setPlaying(!playing); });
+        peekBtn.addEventListener("click", function () {
+          peek = !peek;
+          peekBtn.setAttribute("aria-pressed", peek ? "true" : "false");
+          if (!playing) draw();
+        });
+        speedInput.addEventListener("input", function () {
+          speedMul = parseFloat(speedInput.value);
+          speedVal.innerHTML = speedMul.toFixed(1) + "&times;";
+        });
+        densitySel.addEventListener("change", function () {
+          densityDiv = parseInt(densitySel.value, 10);
+          spawnAll();
+          if (!playing) draw();
+        });
+        dirSeg.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-dir]");
+          if (!btn) return;
+          direction = btn.getAttribute("data-dir");
+          var all = dirSeg.querySelectorAll("button[data-dir]");
+          for (var i = 0; i < all.length; i++) {
+            all[i].setAttribute("aria-pressed", all[i] === btn ? "true" : "false");
+          }
+          spawnFigure();
+          if (!playing) draw();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.code !== "Space") return;
+          var tag = document.activeElement && document.activeElement.tagName;
+          if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+          e.preventDefault();
+          setPlaying(!playing);
+        });
+
+        /* ---------- go ---------- */
+        resize();
+        var reduceMotion =
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setPlaying(!reduceMotion);
+      })();
+    </script>
+  </body>
+</html>
