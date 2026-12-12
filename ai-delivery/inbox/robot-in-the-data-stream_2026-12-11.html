@@ -153,6 +153,12 @@
         color: var(--bg);
         border-color: var(--ink);
       }
+      .seg button.word {
+        font-size: 0.85rem;
+        font-weight: 600;
+        min-width: 0;
+        padding: 0 12px;
+      }
       input[type="range"] { width: 130px; accent-color: var(--accent); min-height: 2.75rem; }
       .speedval {
         font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -224,20 +230,41 @@
     <main>
       <h1>There&rsquo;s a robot in the noise.</h1>
       <p class="lede">
-        Thousands of tiny dashes fill this screen &mdash; the same mix of colors, lengths, and
+        Thousands of tiny marks fill this screen &mdash; the same mix of colors, lengths, and
         angles everywhere. Nothing outlines the robot and nothing shades it in. The only thing
-        that sets its dashes apart is that <strong>they move together</strong>, streaming one way
+        that sets its marks apart is that <strong>they move together</strong>, streaming one way
         through its silhouette while the rest of the field just shimmers. Your visual system
         does the rest. <strong>Pause the stream, and the robot is gone.</strong>
       </p>
 
       <div class="stage" id="stage">
-        <canvas id="stream" aria-label="A field of colorful dashes. While the stream plays, the dashes inside a robot silhouette flow together and the robot becomes visible; paused, it disappears into the noise."></canvas>
+        <canvas id="stream" aria-label="A field of colorful marks in a style you can switch — dashes, dots, plus signs, or characters. While the stream plays, the marks inside a robot silhouette flow together and the robot becomes visible; paused, it disappears into the noise."></canvas>
         <div class="pill" id="pill">STREAMING &mdash; ROBOT VISIBLE</div>
       </div>
 
       <div class="controls">
         <button id="playBtn" type="button">&#10074;&#10074;&nbsp; Pause the stream</button>
+
+        <div class="group">
+          <label class="glabel" for="palette">Palette</label>
+          <select id="palette">
+            <option value="static" selected>Multicolor static</option>
+            <option value="green">Terminal green</option>
+            <option value="snow">TV snow</option>
+            <option value="gray">Grayscale</option>
+            <option value="neon">Neon on black</option>
+          </select>
+        </div>
+
+        <div class="group" role="group" aria-label="Mark shape">
+          <span class="glabel">Marks</span>
+          <div class="seg" id="markSeg">
+            <button type="button" class="word" data-mark="dash" aria-pressed="true">Dashes</button>
+            <button type="button" class="word" data-mark="dot" aria-pressed="false">Dots</button>
+            <button type="button" class="word" data-mark="plus" aria-pressed="false">Plus</button>
+            <button type="button" class="word" data-mark="char" aria-pressed="false">A&ndash;9</button>
+          </div>
+        </div>
 
         <div class="group" role="group" aria-label="Stream direction">
           <span class="glabel">Flow</span>
@@ -266,7 +293,7 @@
 
         <button id="peekBtn" type="button" aria-pressed="false">Peek &mdash; trace the robot</button>
       </div>
-      <p class="hint">Tip: press play, find the robot, then pause &mdash; same dashes, no robot. Spacebar also pauses.</p>
+      <p class="hint">Tip: press play, find the robot, then pause &mdash; same marks, no robot. Spacebar also pauses. Try Terminal green with A&ndash;9 marks for the full data-stream look &mdash; and pause that too: still just noise.</p>
 
       <section class="explain">
         <div>
@@ -291,11 +318,14 @@
         <div>
           <h2>How the trick is honest</h2>
           <p>
-            Every dash on this page is drawn from the same random mix of colors, lengths, and
-            angles, inside the robot and out. Dashes inside the silhouette ride the stream and
-            wrap around within it; dashes outside only jitter in place. No outline, no tint, no
-            shadow &mdash; motion is the only difference. The Peek button breaks the rule on
-            purpose, if you want to check the silhouette is really there.
+            Every mark on this page is drawn from the same random mix, inside the robot and
+            out &mdash; and that holds in every style. Switch palettes or swap dashes for dots,
+            plus signs, or characters mid-stream: the mix and density inside the silhouette
+            still match the field around it, so a paused frame stays uniform noise in all of
+            them. Marks inside ride the stream and wrap around within it; marks outside only
+            jitter in place. No outline, no tint, no shadow &mdash; motion is the only
+            difference. The Peek button breaks the rule on purpose, if you want to check the
+            silhouette is really there.
           </p>
         </div>
       </section>
@@ -320,12 +350,54 @@
         var speedVal = document.getElementById("speedVal");
         var densitySel = document.getElementById("density");
         var dirSeg = document.getElementById("dirSeg");
+        var paletteSel = document.getElementById("palette");
+        var markSeg = document.getElementById("markSeg");
 
-        var PALETTE = [
-          "#d93a2b", "#d93a2b", "#e86a2a", "#f2a03d", "#f5d13d", "#f5d13d",
-          "#2b5fd9", "#2b5fd9", "#39c2d7", "#e8e6df", "#7a4fd0", "#274b9f"
-        ];
-        var BG = "#0a0e24";
+        /* Every palette has exactly 12 slots, so a particle's color index
+           means the same weight in every style — switching palettes only
+           remaps the colors, never the mix. */
+        var PALETTES = {
+          static: {
+            bg: "#0a0e24",
+            colors: [
+              "#d93a2b", "#d93a2b", "#e86a2a", "#f2a03d", "#f5d13d", "#f5d13d",
+              "#2b5fd9", "#2b5fd9", "#39c2d7", "#e8e6df", "#7a4fd0", "#274b9f"
+            ]
+          },
+          green: {
+            bg: "#02120a",
+            colors: [
+              "#39ff6a", "#39ff6a", "#22e04a", "#7dff9a", "#0f9d3a", "#baffc9",
+              "#17c964", "#2bff88", "#0a7a2e", "#5cff8f", "#d2ffd9", "#149a44"
+            ]
+          },
+          snow: {
+            bg: "#6f6f6f",
+            colors: [
+              "#ffffff", "#ffffff", "#ffffff", "#000000", "#000000", "#000000",
+              "#d9d9d9", "#d9d9d9", "#2b2b2b", "#2b2b2b", "#9a9a9a", "#9a9a9a"
+            ]
+          },
+          gray: {
+            bg: "#141414",
+            colors: [
+              "#f2f2f2", "#f2f2f2", "#cccccc", "#cccccc", "#999999", "#999999",
+              "#666666", "#ffffff", "#bbbbbb", "#7a7a7a", "#e0e0e0", "#4d4d4d"
+            ]
+          },
+          neon: {
+            bg: "#030308",
+            colors: [
+              "#ff2bd6", "#ff2bd6", "#00f0ff", "#00f0ff", "#39ff14", "#ffe600",
+              "#ff6b00", "#7b2bff", "#00ffd0", "#ff3860", "#4dc3ff", "#c8ff00"
+            ]
+          }
+        };
+        var CHARSET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$#@%&*+=<>/";
+        var paletteName = "static";
+        var PALETTE = PALETTES.static.colors;
+        var BG = PALETTES.static.bg;
+        var markShape = "dash";
 
         var W = 0, H = 0;
         var robotX = 0, robotY = 0, robotW = 0, robotH = 0;
@@ -474,14 +546,21 @@
           return {
             c: (Math.random() * PALETTE.length) | 0,
             a: Math.random() * Math.PI,
-            l: 6 + Math.random() * 8
+            l: 6 + Math.random() * 8,
+            ch: (Math.random() * CHARSET.length) | 0
           };
+        }
+        /* Characters are drawn larger than dashes, so the character style
+           thins BOTH populations by the same factor — figure and ground
+           counts per unit area stay matched, just sparser overall. */
+        function effDiv() {
+          return markShape === "char" ? densityDiv * 3.2 : densityDiv;
         }
         function spawnFigure() {
           figure = [];
           if (!mask || !mask.pts.length) return;
           var vertical = direction === "down" || direction === "up";
-          var target = Math.max(60, Math.round(maskArea() / densityDiv));
+          var target = Math.max(60, Math.round(maskArea() / effDiv()));
           var guard = target * 40, n = 0;
           while (figure.length < target && n < guard) {
             n++;
@@ -514,7 +593,7 @@
           /* ground covers everything except the silhouette cells, at the
              same density the figure dashes have inside it */
           var openArea = W * H - (mask ? mask.excludedArea : 0);
-          var target = Math.max(0, Math.round(openArea / densityDiv));
+          var target = Math.max(0, Math.round(openArea / effDiv()));
           var guard = target * 30, n = 0;
           while (ground.length < target && n < guard) {
             n++;
@@ -545,33 +624,85 @@
         function draw() {
           ctx.fillStyle = BG;
           ctx.fillRect(0, 0, W, H);
-          var paths = [];
-          var counts = [];
           var i;
-          for (i = 0; i < PALETTE.length; i++) { paths.push(new Path2D()); counts.push(0); }
-          function seg(x, y, p) {
-            var jx = (Math.random() * 2 - 1) * 2.2;
-            var jy = (Math.random() * 2 - 1) * 2.2;
-            var cx = x + jx, cy = y + jy;
-            var dx = Math.cos(p.a) * p.l * 0.5;
-            var dy = Math.sin(p.a) * p.l * 0.5;
-            paths[p.c].moveTo(cx - dx, cy - dy);
-            paths[p.c].lineTo(cx + dx, cy + dy);
-            counts[p.c]++;
+          /* Collect every mark's jittered position first — ground and
+             figure go through the exact same code path, so the frozen
+             frame's statistics are identical inside and out. */
+          var items = [];
+          for (i = 0; i < ground.length; i++) {
+            var g = ground[i];
+            items.push({
+              x: g.x + (Math.random() * 2 - 1) * 2.2,
+              y: g.y + (Math.random() * 2 - 1) * 2.2,
+              p: g
+            });
           }
-          for (i = 0; i < ground.length; i++) seg(ground[i].x, ground[i].y, ground[i]);
           var vertical = direction === "down" || direction === "up";
           for (i = 0; i < figure.length; i++) {
             var f = figure[i];
-            if (vertical) seg(robotX + bobX + f.fixed, robotY + bobY + f.pos, f);
-            else seg(robotX + bobX + f.pos, robotY + bobY + f.fixed, f);
+            var fx = vertical ? robotX + bobX + f.fixed : robotX + bobX + f.pos;
+            var fy = vertical ? robotY + bobY + f.pos : robotY + bobY + f.fixed;
+            items.push({
+              x: fx + (Math.random() * 2 - 1) * 2.2,
+              y: fy + (Math.random() * 2 - 1) * 2.2,
+              p: f
+            });
           }
-          ctx.lineWidth = 2.6;
-          ctx.lineCap = "round";
-          for (i = 0; i < PALETTE.length; i++) {
-            if (!counts[i]) continue;
-            ctx.strokeStyle = PALETTE[i];
-            ctx.stroke(paths[i]);
+          if (markShape === "char") {
+            /* bucket by color so fillStyle changes once per color */
+            var buckets = [];
+            for (i = 0; i < PALETTE.length; i++) buckets.push([]);
+            for (i = 0; i < items.length; i++) buckets[items[i].p.c].push(items[i]);
+            ctx.font = "600 13px \"IBM Plex Mono\", ui-monospace, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            for (i = 0; i < PALETTE.length; i++) {
+              if (!buckets[i].length) continue;
+              ctx.fillStyle = PALETTE[i];
+              for (var k = 0; k < buckets[i].length; k++) {
+                var it = buckets[i][k];
+                ctx.fillText(CHARSET.charAt(it.p.ch), it.x, it.y);
+              }
+            }
+          } else {
+            var paths = [];
+            var counts = [];
+            for (i = 0; i < PALETTE.length; i++) { paths.push(new Path2D()); counts.push(0); }
+            for (i = 0; i < items.length; i++) {
+              var m = items[i], p = m.p, path = paths[p.c];
+              if (markShape === "dot") {
+                var r = 1.6 + (p.l - 6) * 0.16;
+                path.moveTo(m.x + r, m.y);
+                path.arc(m.x, m.y, r, 0, Math.PI * 2);
+              } else if (markShape === "plus") {
+                var s = p.l * 0.42;
+                path.moveTo(m.x - s, m.y);
+                path.lineTo(m.x + s, m.y);
+                path.moveTo(m.x, m.y - s);
+                path.lineTo(m.x, m.y + s);
+              } else {
+                var dx = Math.cos(p.a) * p.l * 0.5;
+                var dy = Math.sin(p.a) * p.l * 0.5;
+                path.moveTo(m.x - dx, m.y - dy);
+                path.lineTo(m.x + dx, m.y + dy);
+              }
+              counts[p.c]++;
+            }
+            if (markShape === "dot") {
+              for (i = 0; i < PALETTE.length; i++) {
+                if (!counts[i]) continue;
+                ctx.fillStyle = PALETTE[i];
+                ctx.fill(paths[i]);
+              }
+            } else {
+              ctx.lineWidth = markShape === "plus" ? 2.2 : 2.6;
+              ctx.lineCap = "round";
+              for (i = 0; i < PALETTE.length; i++) {
+                if (!counts[i]) continue;
+                ctx.strokeStyle = PALETTE[i];
+                ctx.stroke(paths[i]);
+              }
+            }
           }
           if (peek) {
             drawRobotPath(ctx, robotX + bobX, robotY + bobY, robotW, robotH);
@@ -646,6 +777,30 @@
         });
         densitySel.addEventListener("change", function () {
           densityDiv = parseInt(densitySel.value, 10);
+          spawnAll();
+          if (!playing) draw();
+        });
+        paletteSel.addEventListener("change", function () {
+          paletteName = paletteSel.value;
+          PALETTE = PALETTES[paletteName].colors;
+          BG = PALETTES[paletteName].bg;
+          stage.style.background = BG;
+          /* no respawn: the same particles, same color indices — only the
+             colors those indices point at change */
+          if (!playing) draw();
+        });
+        markSeg.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-mark]");
+          if (!btn) return;
+          var next = btn.getAttribute("data-mark");
+          if (next === markShape) return;
+          markShape = next;
+          var all = markSeg.querySelectorAll("button[data-mark]");
+          for (var i = 0; i < all.length; i++) {
+            all[i].setAttribute("aria-pressed", all[i] === btn ? "true" : "false");
+          }
+          /* character marks are bigger, so respawn at the adjusted density —
+             spawnAll thins figure and ground by the same factor */
           spawnAll();
           if (!playing) draw();
         });
