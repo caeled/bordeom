@@ -1,6 +1,6 @@
 <#
     file-toolbox.ps1
-    One small window holding the four file tools:
+    One small window holding the five tools:
 
       1. Convert OGG  - every .ogg / .oga in a folder becomes .mp3 or .m4a
                         (needs ffmpeg; originals never touched)
@@ -16,6 +16,11 @@
                         in a folder, relative locations and titles taken
                         from the file names, ready for the Folder Player
                         or VLC.
+      5. Speaker Switcher - lists the active Windows playback devices
+                        (Bluetooth ones are tagged) and sets the chosen
+                        one as the Windows sound output for all roles.
+                        Pair the speaker in Windows first; this tool is
+                        the nearer handle on the switch.
 
     Run it the same way as the other scripts:
         .\file-toolbox_2026-12-11.ps1
@@ -216,10 +221,74 @@ function Build-XspfPlaylist([string]$folder, [string]$name, [bool]$recurse) {
     Log "Playlist written: $outPath ($($files.Count) tracks, titled '$name')"
 }
 
+# ------------------------------------------------- tool 5: speaker switcher
+# Listing reads the Windows audio endpoint registry. Setting the default
+# uses the IPolicyConfig COM interface - the standard route scripts use,
+# since Windows offers no cmdlet for it. Fails soft: errors land in the log.
+$script:PolicyConfigCode = @'
+using System;
+using System.Runtime.InteropServices;
+[ComImport, Guid("870af99c-171d-4f9e-af0d-e63df40c2bc9"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+interface IPolicyConfig {
+    [PreserveSig] int GetMixFormat(string pszDeviceName, IntPtr ppFormat);
+    [PreserveSig] int GetDeviceFormat(string pszDeviceName, int bDefault, IntPtr ppFormat);
+    [PreserveSig] int ResetDeviceFormat(string pszDeviceName);
+    [PreserveSig] int SetDeviceFormat(string pszDeviceName, IntPtr pEndpointFormat, IntPtr pMixFormat);
+    [PreserveSig] int GetProcessingPeriod(string pszDeviceName, int bDefault, IntPtr pmftDefaultPeriod, IntPtr pmftMinimumPeriod);
+    [PreserveSig] int SetProcessingPeriod(string pszDeviceName, IntPtr pmftPeriod);
+    [PreserveSig] int GetShareMode(string pszDeviceName, IntPtr pMode);
+    [PreserveSig] int GetPropertyValue(string pszDeviceName, IntPtr key, IntPtr pv);
+    [PreserveSig] int SetPropertyValue(string pszDeviceName, IntPtr key, IntPtr pv);
+    [PreserveSig] int SetDefaultEndpoint([MarshalAs(UnmanagedType.LPWStr)] string wszDeviceId, int eRole);
+    [PreserveSig] int SetEndpointVisibility(string pszDeviceId, int bVisible);
+}
+[ComImport, Guid("f8679f50-850a-41cf-9c72-430f290290c8")]
+class PolicyConfigClient { }
+public static class AudioSwitcher {
+    public static void SetDefault(string deviceId) {
+        IPolicyConfig policy = (IPolicyConfig)(new PolicyConfigClient());
+        Marshal.ThrowExceptionForHR(policy.SetDefaultEndpoint(deviceId, 0));
+        Marshal.ThrowExceptionForHR(policy.SetDefaultEndpoint(deviceId, 1));
+        Marshal.ThrowExceptionForHR(policy.SetDefaultEndpoint(deviceId, 2));
+    }
+}
+'@
+
+$script:PlaybackDevices = @()
+
+function Get-PlaybackDevices {
+    $devices = @()
+    $renderKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\Render'
+    foreach ($sub in (Get-ChildItem $renderKey -ErrorAction SilentlyContinue)) {
+        $self = Get-ItemProperty -Path $sub.PSPath -ErrorAction SilentlyContinue
+        if (-not $self -or $self.DeviceState -ne 1) { continue }   # 1 = active
+        $props = Get-ItemProperty -Path ($sub.PSPath + '\Properties') -ErrorAction SilentlyContinue
+        if (-not $props) { continue }
+        $short = $props.'{a45c254e-df1c-4efd-8020-67d146a850e0},2'
+        $prod  = $props.'{b3f8fa53-0004-438e-9003-51a46e139bfc},2'
+        $bus   = $props.'{b3f8fa53-0004-438e-9003-51a46e139bfc},6'
+        $parts = @()
+        if ($short) { $parts += $short }
+        if ($prod -and $prod -ne $short) { $parts += $prod }
+        if (-not $parts) { $parts += $sub.PSChildName }
+        $name = $parts -join ' - '
+        if ($bus -match 'BTHENUM|BthA2dp|Bluetooth') { $name += '  [Bluetooth]' }
+        $devices += [PSCustomObject]@{ Name = $name; Id = ('{0.0.0.00000000}.' + $sub.PSChildName) }
+    }
+    return @($devices | Sort-Object Name)
+}
+
+function Set-DefaultPlaybackDevice([string]$deviceId) {
+    if (-not ([System.Management.Automation.PSTypeName]'AudioSwitcher').Type) {
+        Add-Type -TypeDefinition $script:PolicyConfigCode -Language CSharp -ErrorAction Stop
+    }
+    [AudioSwitcher]::SetDefault($deviceId)
+}
+
 # ---------------------------------------------------------------- the form
 $form = New-Object System.Windows.Forms.Form
 $form.Text = 'File Toolbox'
-$form.Size = New-Object System.Drawing.Size(760, 712)
+$form.Size = New-Object System.Drawing.Size(760, 790)
 $form.StartPosition = 'CenterScreen'
 
 $lblFolder = New-Object System.Windows.Forms.Label
@@ -381,16 +450,40 @@ $btnXspf.Location = New-Object System.Drawing.Point(600, 20)
 $btnXspf.Size = New-Object System.Drawing.Size(104, 30)
 $grpXspf.Controls.Add($btnXspf)
 
+# --- speaker group
+$grpSpk = New-Object System.Windows.Forms.GroupBox
+$grpSpk.Text = '5. Speaker Switcher - set the Windows sound output (pair Bluetooth in Windows first)'
+$grpSpk.Location = New-Object System.Drawing.Point(12, 376)
+$grpSpk.Size = New-Object System.Drawing.Size(720, 118)
+$form.Controls.Add($grpSpk)
+
+$lstDevices = New-Object System.Windows.Forms.ListBox
+$lstDevices.Location = New-Object System.Drawing.Point(14, 24)
+$lstDevices.Size = New-Object System.Drawing.Size(480, 82)
+$grpSpk.Controls.Add($lstDevices)
+
+$btnRefreshSpk = New-Object System.Windows.Forms.Button
+$btnRefreshSpk.Text = 'Refresh List'
+$btnRefreshSpk.Location = New-Object System.Drawing.Point(508, 24)
+$btnRefreshSpk.Size = New-Object System.Drawing.Size(198, 30)
+$grpSpk.Controls.Add($btnRefreshSpk)
+
+$btnSetSpk = New-Object System.Windows.Forms.Button
+$btnSetSpk.Text = 'Set as Output'
+$btnSetSpk.Location = New-Object System.Drawing.Point(508, 62)
+$btnSetSpk.Size = New-Object System.Drawing.Size(198, 30)
+$grpSpk.Controls.Add($btnSetSpk)
+
 # --- log
 $lblLog = New-Object System.Windows.Forms.Label
 $lblLog.Text = 'Log:'
-$lblLog.Location = New-Object System.Drawing.Point(12, 376)
+$lblLog.Location = New-Object System.Drawing.Point(12, 506)
 $lblLog.AutoSize = $true
 $form.Controls.Add($lblLog)
 
 $txtLog = New-Object System.Windows.Forms.TextBox
-$txtLog.Location = New-Object System.Drawing.Point(12, 398)
-$txtLog.Size = New-Object System.Drawing.Size(720, 232)
+$txtLog.Location = New-Object System.Drawing.Point(12, 528)
+$txtLog.Size = New-Object System.Drawing.Size(720, 190)
 $txtLog.Multiline = $true
 $txtLog.ReadOnly = $true
 $txtLog.ScrollBars = 'Vertical'
@@ -401,7 +494,7 @@ $script:LogBox = $txtLog
 
 $btnClear = New-Object System.Windows.Forms.Button
 $btnClear.Text = 'Clear Log'
-$btnClear.Location = New-Object System.Drawing.Point(648, 640)
+$btnClear.Location = New-Object System.Drawing.Point(648, 728)
 $btnClear.Size = New-Object System.Drawing.Size(84, 27)
 $btnClear.Anchor = 'Bottom, Right'
 $form.Controls.Add($btnClear)
@@ -433,7 +526,26 @@ $btnXspf.Add_Click({
     Log "--- Build XSPF playlist in $($txtFolder.Text) ---"
     Build-XspfPlaylist $txtFolder.Text $txtXspfName.Text $chkXspfRecurse.Checked
 })
+$refreshDevices = {
+    $script:PlaybackDevices = Get-PlaybackDevices
+    $lstDevices.Items.Clear()
+    foreach ($d in $script:PlaybackDevices) { [void]$lstDevices.Items.Add($d.Name) }
+    Log "Playback devices found: $($script:PlaybackDevices.Count)"
+}
+$btnRefreshSpk.Add_Click($refreshDevices)
+$btnSetSpk.Add_Click({
+    $idx = $lstDevices.SelectedIndex
+    if ($idx -lt 0) { Log "Pick a device in the list first."; return }
+    $dev = $script:PlaybackDevices[$idx]
+    try {
+        Set-DefaultPlaybackDevice $dev.Id
+        Log "Sound output set to: $($dev.Name)"
+    } catch {
+        Log "Could not set the output: $($_.Exception.Message)"
+    }
+})
 $btnClear.Add_Click({ $txtLog.Clear() })
 
 Log "File Toolbox ready. Pick a folder, then run a tool."
+& $refreshDevices
 [void]$form.ShowDialog()
