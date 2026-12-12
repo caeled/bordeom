@@ -290,7 +290,7 @@
           Load playlist (.xspf)
         </button>
       </div>
-      <p class="drop-hint">Or drag and drop a folder, audio files, or an <code>.xspf</code> playlist anywhere on this page. Files play from your computer — nothing is uploaded. If a playlist points at files on this machine, open the folder they live in once and each entry is matched by name.</p>
+      <p class="drop-hint">Or drag and drop a folder, audio files, or an <code>.xspf</code> playlist anywhere on this page. Files play from your computer — nothing is uploaded. Playlist entries whose files sit in the folder beside this page play straight away — whether the entry names the file plainly or points at it with a full file:// path into that same folder. Entries that point at absolute paths elsewhere on this machine match by name once you open the folder they live in.</p>
 
       <!-- Playlist -->
       <section class="playlist" aria-label="Playlist">
@@ -377,6 +377,90 @@
           return i >= 0 ? n.slice(i + 1) : n;
         }
         function stripExt(name) { return name.replace(/\.[^.]+$/, ''); }
+        function decodeName(s) {
+          try { return decodeURIComponent(s); } catch (e) { return String(s || ''); }
+        }
+        // Turn an XSPF location into a URL the audio element can load straight
+        // from the page's own folder. Returns null for locations that cannot be
+        // played directly (absolute paths pointing outside this page's folder
+        // — those still match by name once their folder is opened).
+        // An absolute location whose directory IS this page's folder (or a
+        // subfolder of it) is converted to the corresponding relative source
+        // and plays directly, exactly like a relative location; only an
+        // actual load error from the audio element may demote it later.
+        function canonicalPath(s) {
+          var v = String(s || '').replace(/\\/g, '/');
+          var m = /^file:\/\/([^/]*)\/(.*)$/i.exec(v);
+          if (m) {
+            var host = m[1];
+            if (!host || /^localhost$/i.test(host)) v = m[2];
+            else v = '//' + host + '/' + m[2];
+          } else if (/^file:\//i.test(v)) {
+            v = v.replace(/^file:\/*/i, '');
+          }
+          // "/J:/Christmas/" and "J:/Christmas/" are the same folder, and a
+          // lone leading slash (POSIX absolute path) names the same place
+          // as the page folder's own path, which lost its slash above.
+          v = v.replace(/^\/(?!\/)/, '');
+          return v;
+        }
+        var cachedPageDirCanon = null;
+        function pageFolderCanon() {
+          if (cachedPageDirCanon !== null) return cachedPageDirCanon;
+          var href = String(window.location.href || '').split('#')[0].split('?')[0];
+          var idx = href.lastIndexOf('/');
+          var dir = idx >= 0 ? href.slice(0, idx + 1) : '';
+          cachedPageDirCanon = canonicalPath(decodeName(dir));
+          return cachedPageDirCanon;
+        }
+        // If absCanon (a decoded, canonical absolute path) lives in the
+        // page's folder or a subfolder of it, return the path relative to
+        // the page's folder, percent-encoded segment by segment so it can
+        // be used directly as an audio source. Otherwise return null.
+        function relativeFromPageFolder(absCanon) {
+          var pageDir = pageFolderCanon();
+          if (!pageDir) return null;
+          var pageLower = pageDir.toLowerCase();
+          var locLower = absCanon.toLowerCase();
+          var slash = absCanon.lastIndexOf('/');
+          if (slash < 0) return null;
+          var locDirLower = locLower.slice(0, slash + 1);
+          if (locDirLower !== pageLower && locDirLower.indexOf(pageLower) !== 0) return null;
+          var rel = absCanon.slice(pageDir.length);
+          if (!rel) return null;
+          return rel.split('/').map(function (seg) { return encodeURIComponent(seg); }).join('/');
+        }
+        function directUrlFor(loc) {
+          var m = /^file:\/\/([^/]*)\/(.*)$/i.exec(loc);
+          if (m) {
+            var host = m[1];
+            var rest = m[2];
+            if (!host || /^localhost$/i.test(host)) {
+              // file:///J:/Christmas/song.m4a style: an absolute path on
+              // this machine. If it points into the folder this page sits
+              // in (or a subfolder), play it via the relative source.
+              if (/^[a-zA-Z]:\//.test(rest) || /^\//.test(rest)) {
+                return relativeFromPageFolder(canonicalPath(decodeName(loc)));
+              }
+              // A relative path that happened to be written as a file URL.
+              return rest;
+            }
+            // Network share: same-folder check first, else let the browser try it.
+            var relShare = relativeFromPageFolder(canonicalPath(decodeName(loc)));
+            if (relShare) return relShare;
+            return 'file://' + host + '/' + rest;
+          }
+          if (/^file:\//i.test(loc)) {
+            // file:/J:/... or file:J:/... single-slash variants.
+            return relativeFromPageFolder(canonicalPath(decodeName(loc)));
+          }
+          if (/^[a-zA-Z]:[\\/]/.test(loc) || loc.charAt(0) === '/' || loc.indexOf('\\\\') === 0) {
+            // Plain absolute path on this machine (J:\Christmas\... etc.):
+            // same rule — inside this page's folder it plays directly.
+            return relativeFromPageFolder(canonicalPath(decodeName(loc)));
+          }
+          return loc; // relative filename/path — resolves against the page's folder
+        }
         function setStatus(msg, warn) {
           statusEl.textContent = msg || '';
           statusEl.className = 'status' + (warn ? ' warn' : '');
@@ -460,9 +544,9 @@
         function trackFromXspf(entry) {
           var t = {
             id: ++uid,
-            title: entry.title || stripExt(baseName(entry.location || 'Unknown track')),
+            title: entry.title || stripExt(decodeName(baseName(entry.location || 'Unknown track'))),
             artist: entry.creator || '', album: entry.album || '',
-            src: null, file: null, objectUrl: null,
+            src: null, file: null, objectUrl: null, directUrl: null,
             duration: entry.durationMs ? entry.durationMs / 1000 : null,
             status: 'missing', wanted: entry.location || '', key: 'xspf|' + (entry.location || '') + '|' + (entry.title || '')
           };
@@ -471,9 +555,32 @@
             t.src = loc; t.status = 'ready';
           } else if (loc) {
             var f = findFileFor(loc);
-            if (f) attachFile(t, f);
+            if (f) { attachFile(t, f); return t; }
+            // Same-folder case: a relative location (or a relative file URL)
+            // plays straight from the folder this page sits in — no folder
+            // step needed. Only an actual load failure demotes it to missing.
+            var direct = directUrlFor(loc);
+            if (direct) {
+              t.src = direct;
+              t.directUrl = direct;
+              t.status = 'ready';
+            }
           }
           return t;
+        }
+
+        // A direct (same-folder) source failed to load: fall back to the
+        // folder-matching flow, and try to match a file already shown.
+        function failDirectTrack(track) {
+          if (!track || !track.directUrl) return;
+          track.directUrl = null;
+          track.src = null;
+          track.status = 'missing';
+          if (track.wanted) {
+            var f = findFileFor(track.wanted);
+            if (f) attachFile(track, f);
+          }
+          renderList(); renderMeta();
         }
 
         function resolveMissing() {
@@ -542,12 +649,15 @@
                     if (!existing[t.key]) { state.tracks.push(t); added++; }
                   });
                   var missing = parsed.entries.filter(function (en) {
-                    return en.location && !/^https?:\/\//i.test(en.location) && !findFileFor(en.location);
+                    var loc = (en.location || '').trim();
+                    if (!loc || /^https?:\/\//i.test(loc)) return false;
+                    if (findFileFor(loc)) return false;
+                    return !directUrlFor(loc); // relative locations play from this folder directly
                   }).length;
                   if (missing) {
                     setStatus('Playlist loaded: ' + parsed.entries.length + ' tracks, ' + missing + ' still need their files — open the folder they live in and they will match by name.', true);
                   } else {
-                    setStatus('Playlist loaded: ' + parsed.entries.length + ' tracks, all matched to files.');
+                    setStatus('Playlist loaded: ' + parsed.entries.length + ' tracks, ready to play.');
                   }
                 });
               });
@@ -662,6 +772,7 @@
         audio.addEventListener('error', function () {
           if (state.index < 0) return;
           var t = state.tracks[state.index];
+          if (t && t.directUrl) failDirectTrack(t);
           state.errStreak++;
           setStatus('Could not play “' + (t ? t.title : '') + '”.' + (state.errStreak < state.tracks.length ? ' Skipping ahead…' : ''), true);
           if (state.errStreak < state.tracks.length) step(1, true);
@@ -678,7 +789,7 @@
           btnPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
           if (t) {
             npTitle.textContent = t.title;
-            npSub.textContent = [t.artist, t.album].filter(Boolean).join(' · ') || (t.file ? t.file.name : '');
+            npSub.textContent = [t.artist, t.album].filter(Boolean).join(' · ') || (t.file ? t.file.name : (t.wanted ? decodeName(baseName(t.wanted)) : ''));
             tDur.textContent = fmt(isFinite(audio.duration) ? audio.duration : t.duration);
           } else {
             npTitle.textContent = state.tracks.length ? 'Pick a track' : 'Nothing loaded';
@@ -718,8 +829,8 @@
             var artist = document.createElement('div');
             artist.className = 'a';
             artist.textContent = t.status !== 'ready'
-              ? 'File not loaded yet — ' + (t.wanted ? baseName(t.wanted) : '')
-              : ([t.artist, t.album].filter(Boolean).join(' · ') || (t.file ? t.file.name : ''));
+              ? 'File not loaded yet — ' + (t.wanted ? decodeName(baseName(t.wanted)) : '')
+              : ([t.artist, t.album].filter(Boolean).join(' · ') || (t.file ? t.file.name : (t.wanted ? decodeName(baseName(t.wanted)) : '')));
             tt.appendChild(title); tt.appendChild(artist);
             li.appendChild(tt);
 
