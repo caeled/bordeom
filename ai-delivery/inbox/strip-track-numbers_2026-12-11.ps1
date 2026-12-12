@@ -23,7 +23,7 @@
 
     Watch out: a title that genuinely starts with a number, like
     "12 Days of Christmas.mp3", looks exactly like a track number to any
-    script. Read the plan before you say yes — that is what it is for.
+    script. Read the plan before you say yes - that is what it is for.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -65,7 +65,7 @@ if (-not $plan) {
     exit 0
 }
 
-Write-Host "Plan — $($plan.Count) file(s) to rename:"
+Write-Host "Plan - $($plan.Count) file(s) to rename:"
 foreach ($p in $plan) {
     Write-Host "  $($p.File.Name)"
     Write-Host "    -> $($p.NewName)"
@@ -96,7 +96,7 @@ foreach ($p in $plan) {
         Write-Host "Renamed: $($p.File.Name)  ->  $($p.NewName)"
         $done++
     } catch {
-        Write-Host "FAILED: $($p.File.Name) — $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host "FAILED: $($p.File.Name) - $($_.Exception.Message)" -ForegroundColor Red
         $failed++
     }
 }
